@@ -1,8 +1,7 @@
 [gd_scene format=4 uid="uid://dei01k31ryxnx"]
 
 [ext_resource type="Texture2D" uid="uid://dhlpadtf0hrnw" path="res://art/tile map exterior 3.png" id="1_bl13t"]
-[ext_resource type="Texture2D" uid="uid://c3pujxrgfqyxf" path="res://art/IdleAnimNew.png" id="1_iyx0m"]
-[ext_resource type="Script" uid="uid://bdexwk2kc2cuc" path="res://scripts/character.gd" id="2_iyx0m"]
+[ext_resource type="PackedScene" uid="uid://qbky1xtmntd5" path="res://scenes/character.tscn" id="2_iyx0m"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ppyta"]
 texture = ExtResource("1_bl13t")
@@ -162,47 +161,6 @@ terrain_set_0/terrain_0/name = "Terrain 0"
 terrain_set_0/terrain_0/color = Color(0.5, 0.34375, 0.25, 1)
 sources/2 = SubResource("TileSetAtlasSource_ppyta")
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
-size = Vector2(12, 19)
-
-[sub_resource type="Animation" id="Animation_74lek"]
-resource_name = "Idle_Animation"
-length = 6.5666666
-loop_mode = 1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Player/Character:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.46666667, 0.93333334, 1.4, 1.9, 2.4666667, 2.9333334, 3.4333334, 4.0333333, 4.5666666, 5.1, 5.633333, 6.133333),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
-"update": 1,
-"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
-}
-
-[sub_resource type="Animation" id="Animation_j5jx5"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Player/Character:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [0]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_lpvoh"]
-_data = {
-&"Idle_Animation": SubResource("Animation_74lek"),
-&"RESET": SubResource("Animation_j5jx5")
-}
-
 [node name="Level" type="Node2D" unique_id=270361057]
 texture_filter = 1
 
@@ -210,21 +168,7 @@ texture_filter = 1
 tile_map_data = PackedByteArray("AAD8/wMAAgAAAAQAAAD+/wMAAgABAAQAAAD9/wMAAgABAAEAAAD//wMAAgABAAEAAAAAAAMAAgABAAEAAAABAAMAAgABAAQAAAACAAMAAgABAAEAAAADAAMAAgABAAMAAAAEAAMAAgABAAEAAAAFAAMAAgABAAQAAAAGAAMAAgABAAEAAAAIAAMAAgABAAQAAAAHAAMAAgABAAMAAAALAAQAAgABAAMAAAAKAAQAAgAAAAQAAAAJAAMAAgACAAQAAAAMAAQAAgABAAMAAAAOAAQAAgABAAEAAAANAAQAAgABAAQAAAAPAAQAAgABAAQAAAAQAAQAAgABAAEAAAARAAQAAgACAAQAAAASAAMAAgAGAAEAAAATAAMAAgACAAMAAAATAAIAAgACAAEAAAASAAIAAgAAAAEAAAAIAP7/AgADAAQAAAAPAP//AgADAAQAAAA=")
 tile_set = SubResource("TileSet_a1n5f")
 
-[node name="Player" type="CharacterBody2D" parent="." unique_id=1641959649]
-script = ExtResource("2_iyx0m")
+[node name="CharacterBody2D" parent="." unique_id=296329757 instance=ExtResource("2_iyx0m")]
 
-[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1256510970]
-zoom = Vector2(3, 3)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=2043697372]
-position = Vector2(0, -1.5)
-shape = SubResource("RectangleShape2D_g4v7s")
-
-[node name="PlayerAnim" type="AnimationPlayer" parent="Player" unique_id=759927013]
-root_node = NodePath("../..")
-libraries/ = SubResource("AnimationLibrary_lpvoh")
-speed_scale = 4.0
-
-[node name="Character" type="Sprite2D" parent="Player" unique_id=1560543606]
-texture = ExtResource("1_iyx0m")
-hframes = 13
+[node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=1217238770]
+zoom = Vector2(4.065, 4.065)
