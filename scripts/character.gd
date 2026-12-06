@@ -5,11 +5,11 @@ var aldready_in_air:bool
 var state = "ilde"
 const const_speed:int = 200
 const jump:int = -350
-const accel_speed = 15
+const accel_speed = 3
 @onready var sprite:AnimatedSprite2D = $AnimatedSprite2D
 
-#func _ready() -> void:
-	#
+func _ready() -> void:
+	Engine.time_scale = 1
 	#var coyota_timer := Timer.new()
 	#coyota_timer.name = "coyota time"
 	#coyota_timer.one_shot = true
@@ -31,7 +31,7 @@ const accel_speed = 15
 	
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
-	
+	print("======================================")
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 		if not aldready_in_air:
@@ -49,6 +49,7 @@ func _physics_process(delta: float) -> void:
 		
 		if is_on_floor() or not $"coyota time".is_stopped():
 			velocity.y = jump
+			state = "jumping"
 			accel = 250
 			$"coyota time".stop()
 			# the jump happened so forget the buffered press
@@ -62,13 +63,13 @@ func _physics_process(delta: float) -> void:
 	var direction := Input.get_axis("a", "d")
 	if bool(last_dir) == not direction:
 		
-		print("🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥")
+		#print("🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥")
 		if bool(accel) == true or not $"./last dir".is_stopped():
-			accel = 60
-			print("🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧")
+			accel = 40
+			#print("🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧")
 		else:
-			accel = 50
-			print("🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩")
+			accel = 30
+			#print("🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩")
 	@warning_ignore("narrowing_conversion")
 	last_dir = direction
 	
@@ -77,24 +78,42 @@ func _physics_process(delta: float) -> void:
 		sprite.scale.x = direction
 		@warning_ignore("narrowing_conversion")
 		accel = move_toward(accel, const_speed, accel_speed)
-		
+		if is_on_floor():
+			state = "walking"
 		$"./last dir".start()
 		velocity.x = direction * accel
 	else:
 		accel = 0
 		velocity.x = move_toward(velocity.x, 0, const_speed)
-	print(accel)
-
-	move_and_slide()
+	#print(accel)
 	
+	move_and_slide()
+	$RayCast2D/PointLight2D.global_position = $RayCast2D.get_collision_point()
 	# Animation, only plays if the animation exists and isnt already playing
 	# so it doesnt restart from frame 0 every frame
+	
+	if state == "walking":
+		
+		if accel >= 200:
+			sprite.play("running")
+		else:
+			sprite.play("walking")
+	if not is_on_floor():
+		if velocity.y >= 0:
+			sprite.play("falling")
+			state = "falling"
+		else:
+			sprite.play("jumping")
+			state = "jumping"
+			
 	if is_on_floor() and not direction:
 		if sprite.animation != "idle":
-			
+			state = "idle"
 			sprite.play("idle")
-	else:
-		# placeholder, goes back to the default pose while moving or jumping
-		
-		sprite.play("default")
-	print(sprite)
+			
+		print("d")
+	#
+	print(state)
+	print(sprite.animation)
+
+	
