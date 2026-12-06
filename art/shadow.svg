@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="10mm"
+   height="5mm"
+   viewBox="0 0 10 5"
+   version="1.1"
+   id="svg1"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs1">
+    <linearGradient
+       id="linearGradient1">
+      <stop
+         style="stop-color:#000000;stop-opacity:0.76604307;"
+         offset="0.00201018"
+         id="stop1" />
+      <stop
+         style="stop-color:#000000;stop-opacity:0;"
+         offset="1"
+         id="stop2" />
+    </linearGradient>
+    <radialGradient
+       xlink:href="#linearGradient1"
+       id="radialGradient2"
+       cx="10.978372"
+       cy="4.5292358"
+       fx="10.978372"
+       fy="4.5292358"
+       r="5"
+       gradientTransform="matrix(0.857098,0,0,0.27980108,1.5688314,5.600559)"
+       gradientUnits="userSpaceOnUse" />
+  </defs>
+  <g
+     id="layer1"
+     transform="translate(-5.9783718,-6.7064526)">
+    <path
+       style="fill:url(#radialGradient2);fill-opacity:1;stroke-width:0.264583"
+       id="path1"
+       d="m 15.978372,6.7064524 a 5,5 0 0 1 -2.5,4.3301266 5,5 0 0 1 -5.0000005,0 5,5 0 0 1 -2.4999999,-4.3301266 h 5.0000004 z" />
+  </g>
+</svg>
