@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dhlpadtf0hrnw"
-path="res://.godot/imported/tile map exterior 3.png-64a3c997e8c0ec3927c925e4dbc85422.ctex"
+uid="uid://dyplp64fw6eoc"
+path="res://.godot/imported/icon.svg-2ffe2e9772a318535303737ea3c29287.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://tile map exterior 3.png"
-dest_files=["res://.godot/imported/tile map exterior 3.png-64a3c997e8c0ec3927c925e4dbc85422.ctex"]
+source_file="res://art/icon.svg"
+dest_files=["res://.godot/imported/icon.svg-2ffe2e9772a318535303737ea3c29287.ctex"]
 
 [params]
 
@@ -38,3 +38,6 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
+svg/scale=1.0
+editor/scale_with_editor_scale=false
+editor/convert_colors_with_editor_theme=false

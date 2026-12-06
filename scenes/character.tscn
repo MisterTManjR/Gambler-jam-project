@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://qbky1xtmntd5"]
 
-[ext_resource type="Texture2D" uid="uid://dec2j4hrpmirm" path="res://Sprite-0001.png" id="1_glpr6"]
-[ext_resource type="Script" uid="uid://bdexwk2kc2cuc" path="res://character.gd" id="1_pjt0s"]
+[ext_resource type="Texture2D" uid="uid://dec2j4hrpmirm" path="res://art/Sprite-0001.png" id="1_glpr6"]
+[ext_resource type="Script" uid="uid://bdexwk2kc2cuc" path="res://scripts/character.gd" id="1_pjt0s"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_a1n5f"]
 radius = 15.0
@@ -17,3 +17,15 @@ offset = Vector2(16, 55)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=26202677]
 position = Vector2(1, 0)
 shape = SubResource("CapsuleShape2D_a1n5f")
+
+[node name="last dir" type="Timer" parent="." unique_id=269603623]
+wait_time = 0.1
+one_shot = true
+
+[node name="coyota time" type="Timer" parent="." unique_id=663457605]
+wait_time = 0.1
+one_shot = true
+
+[node name="input buffer" type="Timer" parent="." unique_id=298978640]
+wait_time = 0.1
+one_shot = true
