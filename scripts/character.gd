@@ -5,15 +5,31 @@ var aldready_in_air:bool
 
 const const_speed:int = 200
 const jump:int = -350
-const accel_speed = 3
+const accel_speed = 15
 
 func _ready() -> void:
-	Engine.time_scale = 0.5
+	
+	var coyota_timer := Timer.new()
+	coyota_timer.name = "coyota time"
+	coyota_timer.one_shot = true
+	coyota_timer.wait_time = 0.1
+	add_child(coyota_timer)
+	
+	var buffer_timer := Timer.new()
+	buffer_timer.name = "input buffer"
+	buffer_timer.one_shot = true
+	buffer_timer.wait_time = 0.1
+	add_child(buffer_timer)
+	
+	var dir_timer := Timer.new()
+	dir_timer.name = "last dir"
+	dir_timer.one_shot = true
+	dir_timer.wait_time = 0.2
+	add_child(dir_timer)
 	
 	
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
-	
 	
 	if not is_on_floor():
 		velocity += get_gravity() * delta
@@ -24,6 +40,8 @@ func _physics_process(delta: float) -> void:
 		aldready_in_air = false
 		if not $"input buffer".is_stopped():
 			velocity.y = jump
+			# the jump happened so forget the buffered press
+			$"input buffer".stop()
 	# Handle jump.
 	if Input.is_action_just_pressed("jump"):
 		$"input buffer".start()
@@ -32,6 +50,8 @@ func _physics_process(delta: float) -> void:
 			velocity.y = jump
 			accel = 250
 			$"coyota time".stop()
+			# the jump happened so forget the buffered press
+			$"input buffer".stop()
 			aldready_in_air = true
 			
 			
@@ -63,3 +83,13 @@ func _physics_process(delta: float) -> void:
 	print(accel)
 
 	move_and_slide()
+	
+	# Animation, only plays if the animation exists and isnt already playing
+	# so it doesnt restart from frame 0 every frame
+	if is_on_floor() and not direction:
+		if $PlayerAnim.has_animation("Idle_Animation") and $PlayerAnim.current_animation != "Idle_Animation":
+			$PlayerAnim.play("Idle_Animation")
+	else:
+		# placeholder, goes back to the default pose while moving or jumping
+		if $PlayerAnim.has_animation("RESET") and $PlayerAnim.current_animation != "RESET":
+			$PlayerAnim.play("RESET")
