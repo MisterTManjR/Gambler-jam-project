@@ -167,14 +167,15 @@ texture_filter = 1
 
 [node name="Background" type="Sprite2D" parent="." unique_id=512762271]
 light_mask = 2
-position = Vector2(3, 0)
+position = Vector2(3, 7.5)
+scale = Vector2(1, 1.0585938)
 texture = ExtResource("3_iyx0m")
 
 [node name="Background2" type="Sprite2D" parent="." unique_id=1788926534]
 light_mask = 2
-position = Vector2(-765, 0)
+position = Vector2(-765, 7.4110494)
 rotation = -3.1415925
-scale = Vector2(1, -1)
+scale = Vector2(1, -1.0578988)
 texture = ExtResource("3_iyx0m")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=33864394]

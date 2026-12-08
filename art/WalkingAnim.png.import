@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c3pujxrgfqyxf"
-path="res://.godot/imported/IdleAnimNew.png-c5ecd16be1be68b7c54f1c50cc7a27ec.ctex"
+uid="uid://do8wco14sx7ve"
+path="res://.godot/imported/WalkingAnim.png-a0467629116330361f12fec751a95e0f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/IdleAnimNew.png"
-dest_files=["res://.godot/imported/IdleAnimNew.png-c5ecd16be1be68b7c54f1c50cc7a27ec.ctex"]
+source_file="res://art/WalkingAnim.png"
+dest_files=["res://.godot/imported/WalkingAnim.png-a0467629116330361f12fec751a95e0f.ctex"]
 
 [params]
 

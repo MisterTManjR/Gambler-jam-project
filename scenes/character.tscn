@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://qbky1xtmntd5"]
 
 [ext_resource type="Script" uid="uid://bdexwk2kc2cuc" path="res://scripts/character.gd" id="1_pjt0s"]
-[ext_resource type="Texture2D" uid="uid://c3pujxrgfqyxf" path="res://art/IdleAnimNew.png" id="2_rkhd4"]
+[ext_resource type="Texture2D" uid="uid://c3pujxrgfqyxf" path="res://art/IdleAnim.png" id="2_rkhd4"]
 [ext_resource type="Texture2D" uid="uid://68rnlyi1aelg" path="res://art/shadow.svg" id="3_lrhn5"]
+[ext_resource type="Texture2D" uid="uid://do8wco14sx7ve" path="res://art/WalkingAnim.png" id="4_my7n2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wu84c"]
 size = Vector2(7, 17)
@@ -76,48 +77,16 @@ atlas = ExtResource("2_rkhd4")
 region = Rect2(192, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ih8y6"]
-atlas = ExtResource("2_rkhd4")
-region = Rect2(320, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_rbud2"]
-atlas = ExtResource("2_rkhd4")
-region = Rect2(320, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_vovfy"]
-atlas = ExtResource("2_rkhd4")
-region = Rect2(96, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_u0pwc"]
-atlas = ExtResource("2_rkhd4")
-region = Rect2(128, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_cicko"]
-atlas = ExtResource("2_rkhd4")
-region = Rect2(288, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_bj47h"]
-atlas = ExtResource("2_rkhd4")
-region = Rect2(352, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_4lh0q"]
-atlas = ExtResource("2_rkhd4")
-region = Rect2(192, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_7qyni"]
-atlas = ExtResource("2_rkhd4")
-region = Rect2(224, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_sougf"]
-atlas = ExtResource("2_rkhd4")
+atlas = ExtResource("4_my7n2")
 region = Rect2(0, 0, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_p478o"]
-atlas = ExtResource("2_rkhd4")
+[sub_resource type="AtlasTexture" id="AtlasTexture_rbud2"]
+atlas = ExtResource("4_my7n2")
 region = Rect2(32, 0, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_2y1m1"]
-atlas = ExtResource("2_rkhd4")
-region = Rect2(96, 0, 32, 32)
+[sub_resource type="AtlasTexture" id="AtlasTexture_vovfy"]
+atlas = ExtResource("4_my7n2")
+region = Rect2(64, 0, 32, 32)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_q034m"]
 animations = [{
@@ -206,30 +175,6 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_vovfy")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_u0pwc")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_cicko")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_bj47h")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_4lh0q")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_7qyni")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_sougf")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_p478o")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_2y1m1")
 }],
 "loop": 1,
 "name": &"walking",
@@ -240,7 +185,7 @@ animations = [{
 script = ExtResource("1_pjt0s")
 
 [node name="last dir" type="Timer" parent="." unique_id=269603623]
-wait_time = 0.1
+wait_time = 0.05
 one_shot = true
 
 [node name="coyota time" type="Timer" parent="." unique_id=663457605]
@@ -273,3 +218,6 @@ offset = Vector2(0, 9.53)
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2122149818]
 position = Vector2(0, 1)
 sprite_frames = SubResource("SpriteFrames_q034m")
+animation = &"idle"
+frame_progress = 0.03917625
+speed_scale = 0.5

@@ -1,3 +1,4 @@
+
 extends CharacterBody2D
 var last_dir:int
 var accel:int
@@ -5,7 +6,7 @@ var aldready_in_air:bool
 var state = "ilde"
 const const_speed:int = 200
 const jump:int = -350
-const accel_speed = 3
+const accel_speed = 5
 @onready var sprite:AnimatedSprite2D = $AnimatedSprite2D
 
 func _ready() -> void:
@@ -61,15 +62,16 @@ func _physics_process(delta: float) -> void:
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
 	var direction := Input.get_axis("a", "d")
-	if bool(last_dir) == not direction:
-		
-		#print("🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥")
-		if bool(accel) == true or not $"./last dir".is_stopped():
-			accel = 40
-			#print("🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧")
-		else:
-			accel = 30
-			#print("🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩")
+	if last_dir * direction == -1:
+		pass
+		# Disabled this check for instant reversal (QOL)
+		#print("🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥")
+		#if bool(accel) == true or not $"./last dir".is_stopped():
+			#accel = 40
+			#print("🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧")
+		#else:
+			#accel = 30
+			#print("🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩")
 	@warning_ignore("narrowing_conversion")
 	last_dir = direction
 	
@@ -83,8 +85,10 @@ func _physics_process(delta: float) -> void:
 		$"./last dir".start()
 		velocity.x = direction * accel
 	else:
-		accel = 0
+		if $"./last dir".is_stopped():
+			accel = 0
 		velocity.x = move_toward(velocity.x, 0, const_speed)
+
 	#print(accel)
 	
 	move_and_slide()
@@ -114,7 +118,14 @@ func _physics_process(delta: float) -> void:
 			
 		print("d")
 	#
+	update_animation_speed()
+	print(sprite.speed_scale)
 	print(state)
 	print(sprite.animation)
 
-	
+
+func update_animation_speed():
+	if sprite.animation == "walking":
+		sprite.speed_scale = remap(accel, 0, 200, 0.5, 0.75)
+	else:
+		sprite.speed_scale = 1
