@@ -4,9 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://c3pujxrgfqyxf" path="res://art/IdleAnimNew.png" id="2_rkhd4"]
 [ext_resource type="Texture2D" uid="uid://68rnlyi1aelg" path="res://art/shadow.svg" id="3_lrhn5"]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_rkhd4"]
-radius = 6.0
-height = 19.0
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wu84c"]
+size = Vector2(7, 17)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rkhd4"]
 atlas = ExtResource("2_rkhd4")
@@ -253,24 +252,24 @@ wait_time = 0.1
 one_shot = true
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=1476448553]
-position = Vector2(0, -1.5)
-shape = SubResource("CapsuleShape2D_rkhd4")
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2122149818]
-sprite_frames = SubResource("SpriteFrames_q034m")
-animation = &"jumping"
+position = Vector2(0.5, 0.5)
+shape = SubResource("RectangleShape2D_wu84c")
 
 [node name="RayCast2D" type="RayCast2D" parent="." unique_id=2105252227]
 target_position = Vector2(0, 500)
 
 [node name="PointLight2D" type="PointLight2D" parent="RayCast2D" unique_id=1443310506]
-position = Vector2(0, -1)
-blend_mode = 2
-texture = ExtResource("3_lrhn5")
-offset = Vector2(0, 9.53)
-
-[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1540806253]
 position = Vector2(0, 8)
 blend_mode = 2
 texture = ExtResource("3_lrhn5")
 offset = Vector2(0, 9.53)
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1415769075]
+position = Vector2(0, 9)
+blend_mode = 2
+texture = ExtResource("3_lrhn5")
+offset = Vector2(0, 9.53)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2122149818]
+position = Vector2(0, 1)
+sprite_frames = SubResource("SpriteFrames_q034m")

@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://bjde47hkkudxj"]
+
+[ext_resource type="Theme" uid="uid://cunfy03x6vxk" path="res://art/theme.tres" id="1_0bpdh"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8ln24"]
+bg_color = Color(0.3515629, 0.35156292, 0.35156274, 1)
+
+[node name="Control" type="Control" unique_id=1548679655]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=418624124]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 300
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 300
+theme_override_constants/margin_bottom = 50
+
+[node name="Panel" type="Panel" parent="MarginContainer" unique_id=85971000]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_8ln24")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/Panel" unique_id=1177618876]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_top = 55
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/Panel/MarginContainer" unique_id=1272799276]
+layout_mode = 2
+focus_mode = 2
+theme = ExtResource("1_0bpdh")
+theme_override_font_sizes/normal_font_size = 39
+text = "main menu: maaack's-minimal-game-template"
+tab_size = 8
+selection_enabled = true
+
+[node name="Button" type="Button" parent="MarginContainer/Panel" unique_id=393624705]
+layout_mode = 1
+offset_right = 134.0
+offset_bottom = 39.0
+theme = ExtResource("1_0bpdh")
+theme_override_font_sizes/font_size = 34
+text = "exit"

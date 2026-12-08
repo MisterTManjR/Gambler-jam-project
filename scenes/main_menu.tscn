@@ -1,0 +1,242 @@
+[gd_scene format=3 uid="uid://c6k5nnpbypshi"]
+
+[ext_resource type="Texture2D" uid="uid://dyplp64fw6eoc" path="res://art/icon.svg" id="1_l6cm7"]
+[ext_resource type="FontFile" uid="uid://cd4msbwbtjqh3" path="res://art/Pixellari.ttf" id="2_bqqt6"]
+[ext_resource type="Theme" uid="uid://cunfy03x6vxk" path="res://art/theme.tres" id="3_wu84c"]
+[ext_resource type="PackedScene" uid="uid://bjde47hkkudxj" path="res://scenes/credits.tscn" id="4_wu84c"]
+
+[sub_resource type="GDScript" id="GDScript_bqqt6"]
+script/source = "extends Control
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+
+
+func _on_play_button_up() -> void:
+	$AnimationPlayer.play(\"change\")
+
+
+func _on_animation_player_animation_finished(anim_name: StringName) -> void:
+	get_tree().change_scene_to_file(\"res://scenes/test.tscn\")
+
+
+func _on_exit_button_up() -> void:
+	get_tree().quit()
+
+
+func _on_button_button_up() -> void:
+	$credits.visible = false
+
+
+func _on_credits_button_up() -> void:
+	$credits.visible = true
+"
+
+[sub_resource type="LabelSettings" id="LabelSettings_ekxnf"]
+font = ExtResource("2_bqqt6")
+font_size = 42
+
+[sub_resource type="Animation" id="Animation_bqqt6"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_wu84c"]
+resource_name = "change"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_8ln24"]
+_data = {
+&"RESET": SubResource("Animation_bqqt6"),
+&"change": SubResource("Animation_wu84c")
+}
+
+[node name="MainMenu" type="Control" unique_id=1890447167]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = SubResource("GDScript_bqqt6")
+
+[node name="BackgroundMusicPlayer" type="AudioStreamPlayer" parent="." unique_id=1141822549]
+process_mode = 3
+autoplay = true
+
+[node name="BackgroundTextureRect" type="TextureRect" parent="." unique_id=1025367827]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MenuContainer" type="MarginContainer" parent="." unique_id=785053879]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TitleMargin" type="MarginContainer" parent="MenuContainer" unique_id=1189822984]
+layout_mode = 2
+
+[node name="TitleContainer" type="Control" parent="MenuContainer/TitleMargin" unique_id=704939549]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="MenuButtonsMargin" type="MarginContainer" parent="MenuContainer" unique_id=1532800992]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="TextureRect" type="TextureRect" parent="MenuContainer/MenuButtonsMargin" unique_id=2072557137]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+offset_transform_enabled = true
+offset_transform_scale = Vector2(3, 4)
+mouse_filter = 2
+mouse_behavior_recursive = 1
+texture = ExtResource("1_l6cm7")
+stretch_mode = 1
+
+[node name="MenuButtonsContainer" type="Control" parent="MenuContainer/MenuButtonsMargin" unique_id=580041505]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="MenuButtonsBoxContainer" type="BoxContainer" parent="MenuContainer/MenuButtonsMargin/MenuButtonsContainer" unique_id=1691719897]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -64.0
+offset_top = -104.0
+offset_right = 64.0
+offset_bottom = 104.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 16
+alignment = 1
+vertical = true
+
+[node name="TitleLabel2" type="Label" parent="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer" unique_id=636241148]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "Pyrodamned"
+label_settings = SubResource("LabelSettings_ekxnf")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MenuButtonsBoxContainer2" type="BoxContainer" parent="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer" unique_id=784393924]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 16
+alignment = 1
+vertical = true
+
+[node name="play" type="Button" parent="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer/MenuButtonsBoxContainer2" unique_id=526256122]
+layout_mode = 2
+theme = ExtResource("3_wu84c")
+text = "Play"
+
+[node name="Options" type="Button" parent="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer/MenuButtonsBoxContainer2" unique_id=1992053077]
+layout_mode = 2
+theme = ExtResource("3_wu84c")
+text = "Options"
+
+[node name="Credits" type="Button" parent="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer/MenuButtonsBoxContainer2" unique_id=2130412538]
+layout_mode = 2
+theme = ExtResource("3_wu84c")
+text = "Credits"
+
+[node name="VersionMargin" type="MarginContainer" parent="." unique_id=115503069]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VersionContainer" type="Control" parent="VersionMargin" unique_id=645412385]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="exit" type="Button" parent="VersionMargin/VersionContainer" unique_id=281551254]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -67.0
+offset_top = -8.0
+grow_horizontal = 0
+grow_vertical = 0
+theme = ExtResource("3_wu84c")
+text = "exit"
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1895140472]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+mouse_behavior_recursive = 1
+color = Color(0, 0, 0, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=33621006]
+libraries/ = SubResource("AnimationLibrary_8ln24")
+
+[node name="credits" parent="." unique_id=1548679655 instance=ExtResource("4_wu84c")]
+visible = false
+layout_mode = 1
+
+[connection signal="button_up" from="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer/MenuButtonsBoxContainer2/play" to="." method="_on_play_button_up"]
+[connection signal="pressed" from="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer/MenuButtonsBoxContainer2/Options" to="." method="_on_options_button_pressed"]
+[connection signal="button_up" from="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer/MenuButtonsBoxContainer2/Credits" to="." method="_on_credits_button_up"]
+[connection signal="button_up" from="VersionMargin/VersionContainer/exit" to="." method="_on_exit_button_up"]
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
+[connection signal="button_up" from="credits/MarginContainer/Panel/Button" to="." method="_on_button_button_up"]
+
+[editable path="credits"]

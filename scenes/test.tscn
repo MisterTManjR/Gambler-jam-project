@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://dhlpadtf0hrnw" path="res://art/tile map exterior 3.png" id="1_bl13t"]
 [ext_resource type="PackedScene" uid="uid://qbky1xtmntd5" path="res://scenes/character.tscn" id="2_iyx0m"]
+[ext_resource type="Texture2D" uid="uid://h0amuehfwx88" path="res://art/Background.png" id="3_iyx0m"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ppyta"]
 texture = ExtResource("1_bl13t")
@@ -163,6 +164,18 @@ sources/2 = SubResource("TileSetAtlasSource_ppyta")
 
 [node name="Level" type="Node2D" unique_id=270361057]
 texture_filter = 1
+
+[node name="Background" type="Sprite2D" parent="." unique_id=512762271]
+light_mask = 2
+position = Vector2(3, 0)
+texture = ExtResource("3_iyx0m")
+
+[node name="Background2" type="Sprite2D" parent="." unique_id=1788926534]
+light_mask = 2
+position = Vector2(-765, 0)
+rotation = -3.1415925
+scale = Vector2(1, -1)
+texture = ExtResource("3_iyx0m")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=33864394]
 tile_map_data = PackedByteArray("AAD8/wMAAgAAAAQAAAD+/wMAAgABAAQAAAD9/wMAAgABAAEAAAD//wMAAgABAAEAAAAAAAMAAgABAAEAAAABAAMAAgABAAQAAAACAAMAAgABAAEAAAADAAMAAgABAAMAAAAEAAMAAgABAAEAAAAFAAMAAgABAAQAAAAGAAMAAgABAAEAAAAIAAMAAgABAAQAAAAHAAMAAgABAAMAAAALAAQAAgABAAMAAAAKAAQAAgAAAAQAAAAJAAMAAgACAAQAAAAMAAQAAgABAAMAAAAOAAQAAgABAAEAAAANAAQAAgABAAQAAAAPAAQAAgABAAQAAAAQAAQAAgABAAEAAAARAAQAAgACAAQAAAASAAMAAgAGAAEAAAATAAMAAgACAAMAAAATAAIAAgACAAEAAAASAAIAAgAAAAEAAAAIAP7/AgADAAQAAAAPAP//AgADAAQAAAA=")

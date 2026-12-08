@@ -47,14 +47,14 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("jump"):
 		$"input buffer".start()
 		
-		if is_on_floor() or not $"coyota time".is_stopped():
-			velocity.y = jump
-			state = "jumping"
-			accel = 250
-			$"coyota time".stop()
-			# the jump happened so forget the buffered press
-			$"input buffer".stop()
-			aldready_in_air = true
+		
+		velocity.y = jump
+		state = "jumping"
+		accel = 250
+		$"coyota time".stop()
+		# the jump happened so forget the buffered press
+		
+		aldready_in_air = true
 			
 			
 
@@ -89,6 +89,7 @@ func _physics_process(delta: float) -> void:
 	
 	move_and_slide()
 	$RayCast2D/PointLight2D.global_position = $RayCast2D.get_collision_point()
+	$RayCast2D/PointLight2D.visible = $RayCast2D.is_colliding()
 	# Animation, only plays if the animation exists and isnt already playing
 	# so it doesnt restart from frame 0 every frame
 	
