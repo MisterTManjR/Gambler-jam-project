@@ -3,7 +3,9 @@
 [ext_resource type="Script" uid="uid://bdexwk2kc2cuc" path="res://scripts/character.gd" id="1_pjt0s"]
 [ext_resource type="Texture2D" uid="uid://c3pujxrgfqyxf" path="res://art/IdleAnim.png" id="2_rkhd4"]
 [ext_resource type="Texture2D" uid="uid://68rnlyi1aelg" path="res://art/shadow.svg" id="3_lrhn5"]
+[ext_resource type="Texture2D" uid="uid://3l4y3uugyvum" path="res://art/Falling.png" id="4_50cep"]
 [ext_resource type="Texture2D" uid="uid://do8wco14sx7ve" path="res://art/WalkingAnim.png" id="4_my7n2"]
+[ext_resource type="Texture2D" uid="uid://bgi31jred173t" path="res://art/Jumping.png" id="5_8yvht"]
 [ext_resource type="Texture2D" uid="uid://cg3cwmd2hxh7o" path="res://art/dash/Sprite-0001.png" id="5_irmqu"]
 [ext_resource type="Texture2D" uid="uid://c7adr7t651xf5" path="res://art/dash/Sprite-0002.png" id="6_7eonc"]
 [ext_resource type="Texture2D" uid="uid://b3lqw48ah36j2" path="res://art/dash/Sprite-0003.png" id="7_50cep"]
@@ -19,9 +21,9 @@ size = Vector2(7, 17)
 atlas = ExtResource("2_rkhd4")
 region = Rect2(0, 0, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_8rpqn"]
-atlas = ExtResource("2_rkhd4")
-region = Rect2(320, 16, 32, 16)
+[sub_resource type="AtlasTexture" id="AtlasTexture_u0pwc"]
+atlas = ExtResource("4_50cep")
+region = Rect2(0, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_lrhn5"]
 atlas = ExtResource("2_rkhd4")
@@ -75,9 +77,9 @@ region = Rect2(352, 0, 32, 32)
 atlas = ExtResource("2_rkhd4")
 region = Rect2(384, 0, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_41u22"]
-atlas = ExtResource("2_rkhd4")
-region = Rect2(192, 0, 32, 16)
+[sub_resource type="AtlasTexture" id="AtlasTexture_cicko"]
+atlas = ExtResource("5_8yvht")
+region = Rect2(0, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_x8k1v"]
 atlas = ExtResource("2_rkhd4")
@@ -107,7 +109,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_8rpqn")
+"texture": SubResource("AtlasTexture_u0pwc")
 }],
 "loop": 1,
 "name": &"falling",
@@ -159,7 +161,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_41u22")
+"texture": SubResource("AtlasTexture_cicko")
 }],
 "loop": 1,
 "name": &"jumping",
@@ -259,9 +261,7 @@ offset = Vector2(0, 9.53)
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2122149818]
 position = Vector2(0, 1)
 sprite_frames = SubResource("SpriteFrames_q034m")
-animation = &"walking"
-frame = 2
-frame_progress = 0.38603872
+animation = &"falling"
 speed_scale = 0.5
 
 [node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=850634305]
