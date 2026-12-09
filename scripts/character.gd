@@ -1,13 +1,23 @@
 
 extends CharacterBody2D
-var last_dir:int
-var accel:int
-var aldready_in_air:bool
-var state = "ilde"
-const const_speed:int = 200
-const jump:int = -350
-const accel_speed = 5
-@onready var sprite:AnimatedSprite2D = $AnimatedSprite2D
+##this is the script of the player [br]
+## @tutorial(how enums works):             https://victorkarp.com/how-to-use-enums-in-the-godot-engine/
+## @tutorial(how document works):          https://docs.godotengine.org/en/latest/tutorials/scripting/gdscript/gdscript_documentation_comments.html#documenting-a-script
+var last_dir:int ##the dir of the last frame
+var last_last_dir ##an dir that only change when the direction change and is the same between frames
+var accel:int ##the change to velocity in horizontal movement
+var aldready_in_air:bool ##if is in air =true else =false
+enum states {IDLE, JUMPING, WALKING, DASHING, FALLING}## the posible states are: IDLE, JUMPING, WALKING, DASHING, FALLING
+##the actual state of the character the state could be idle, jumping, walking, dashing, falling[br][br]
+## for ACCESING the actual state use: "states.keys()[state]"[br]for use it for an EVALUATION use: "state == states.{PUT_HERE_THE_STATE}"[br]for CHANGE it use: "state = states.{PUT_HERE_THE_STATE}"
+var state = states.IDLE 
+var dash_legth:int = 5 ## the speed of the dash
+var dash_dir:int ##the final position of the dash
+var can_move:bool = true## if it is false the character can't move
+const const_speed:int = 200## the maxium speed
+const jump:int = -350##the jump force
+const accel_speed:int = 4##the speed of the accel
+@onready var sprite:AnimatedSprite2D = $AnimatedSprite2D##the sprite node
 
 func _ready() -> void:
 	Engine.time_scale = 1
@@ -28,76 +38,83 @@ func _ready() -> void:
 	#dir_timer.one_shot = true
 	#dir_timer.wait_time = 0.2
 	#add_child(dir_timer)
-	
-	
+
 func _physics_process(delta: float) -> void:
-	# Add the gravity.
+	
 	print("======================================")
-	if not is_on_floor():
-		velocity += get_gravity() * delta
-		if not aldready_in_air:
-			aldready_in_air = true
+#region of jump
+	if  state == states.DASHING or can_move:
+		if not is_on_floor():
+			velocity += get_gravity() * delta
+			if not aldready_in_air:
+					aldready_in_air = true
 			$"coyota time".start()
-	else:
-		aldready_in_air = false
-		if not $"input buffer".is_stopped():
+		else:
+			aldready_in_air = false
+			if not $"input buffer".is_stopped():
+				velocity.y = jump
+				# the jump happened so forget the buffered press
+				$"input buffer".stop()
+		# Handle jump.
+		if Input.is_action_just_pressed("jump"):
+			$"input buffer".start()
+		
+		
 			velocity.y = jump
-			# the jump happened so forget the buffered press
-			$"input buffer".stop()
-	# Handle jump.
-	if Input.is_action_just_pressed("jump"):
-		$"input buffer".start()
-		
-		
-		velocity.y = jump
-		state = "jumping"
-		accel = 250
-		$"coyota time".stop()
+			state = states.JUMPING
+			accel = 250
+			$"coyota time".stop()
 		# the jump happened so forget the buffered press
 		
-		aldready_in_air = true
-			
-			
-
-	# Get the input direction and handle the movement/deceleration.
-	# As good practice, you should replace UI actions with custom gameplay actions.
-	var direction := Input.get_axis("a", "d")
+			aldready_in_air = true
+#endregion
+#region direction
+	var direction := Input.get_axis("a", "d")##the direction of the input a and d
 	if last_dir * direction == -1:
-		pass
+		$"last dir".stop()
+		$"last dir".start()
 		# Disabled this check for instant reversal (QOL)
-		#print("🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥")
-		#if bool(accel) == true or not $"./last dir".is_stopped():
-			#accel = 40
+		if bool(accel) == true or $"./last dir".is_stopped():
+			accel = 60
+			
 			#print("🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧")
 		#else:
 			#accel = 30
 			#print("🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩")
 	@warning_ignore("narrowing_conversion")
 	last_dir = direction
-	
-	
-	if direction:
-		sprite.scale.x = direction
-		@warning_ignore("narrowing_conversion")
-		accel = move_toward(accel, const_speed, accel_speed)
-		if is_on_floor():
-			state = "walking"
-		$"./last dir".start()
-		velocity.x = direction * accel
-	else:
-		if $"./last dir".is_stopped():
-			accel = 0
-		velocity.x = move_toward(velocity.x, 0, const_speed)
-
-	#print(accel)
-	
+#endregion
+#region of dash
+	if Input.is_action_just_pressed("dash") and %"dash timer".is_stopped() and direction:
+		dash(direction)
+	if state == states.DASHING:
+		velocity.x = dash_dir
+	#dash_dir =  global_position.x * direction * 100
+	print(dash_dir)
+	print(can_move)
+#endregion
+#region horizontal move region
+	if can_move:
+		if direction:
+			sprite.scale.x = direction
+			@warning_ignore("narrowing_conversion")
+			accel = move_toward(accel, const_speed, accel_speed)
+			if is_on_floor():
+				state = states.WALKING
+			$"./last dir".start()
+			velocity.x = direction * accel
+		else:
+			if $"./last dir".is_stopped():
+				accel = 0
+			velocity.x = move_toward(velocity.x, 0, const_speed)
 	move_and_slide()
+#endregion
+#region animations
+# Animation, only plays if the animation exists and isnt already playing
+	# so it doesnt restart from frame 0 every frame
 	$RayCast2D/PointLight2D.global_position = $RayCast2D.get_collision_point()
 	$RayCast2D/PointLight2D.visible = $RayCast2D.is_colliding()
-	# Animation, only plays if the animation exists and isnt already playing
-	# so it doesnt restart from frame 0 every frame
-	
-	if state == "walking":
+	if state == states.WALKING:
 		
 		if accel >= 200:
 			sprite.play("running")
@@ -106,26 +123,31 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		if velocity.y >= 0:
 			sprite.play("falling")
-			state = "falling"
+			state = states.FALLING
 		else:
 			sprite.play("jumping")
-			state = "jumping"
+			state = states.JUMPING
 			
 	if is_on_floor() and not direction:
 		if sprite.animation != "idle":
-			state = "idle"
+			state = states.IDLE
 			sprite.play("idle")
-			
-		print("d")
-	#
 	update_animation_speed()
-	print(sprite.speed_scale)
-	print(state)
-	print(sprite.animation)
+#endregion
 
-
-func update_animation_speed():
+func update_animation_speed():## changes the speed of the walking animation based on the accel
 	if sprite.animation == "walking":
 		sprite.speed_scale = remap(accel, 0, 200, 0.5, 0.75)
 	else:
 		sprite.speed_scale = 1
+
+func dash(direction):##makes the first steps of the dash, note that don't move the character
+	velocity = Vector2.ZERO
+	%"dash timer".start( )
+	dash_dir =  direction * 500
+	state = states.DASHING
+	can_move = false
+
+func _on_dash_timer_timeout() -> void:
+	state = states.IDLE
+	can_move = true
