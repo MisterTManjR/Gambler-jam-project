@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://n1knflx1gobx"
-path="res://.godot/imported/Sprite-0005.png-13994f4c4ca07f9ba921fada3ecd8ea4.ctex"
+uid="uid://bjkx5nlr2ups3"
+path="res://.godot/imported/dash circle.png-75bf8b41eb1875284e19845f56e6dc14.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/dash/Sprite-0005.png"
-dest_files=["res://.godot/imported/Sprite-0005.png-13994f4c4ca07f9ba921fada3ecd8ea4.ctex"]
+source_file="res://art/dash circle.png"
+dest_files=["res://.godot/imported/dash circle.png-75bf8b41eb1875284e19845f56e6dc14.ctex"]
 
 [params]
 
