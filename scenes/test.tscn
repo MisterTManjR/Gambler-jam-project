@@ -2,7 +2,9 @@
 
 [ext_resource type="Texture2D" uid="uid://dhlpadtf0hrnw" path="res://art/tile map exterior 3.png" id="1_bl13t"]
 [ext_resource type="PackedScene" uid="uid://qbky1xtmntd5" path="res://scenes/character.tscn" id="2_iyx0m"]
-[ext_resource type="Texture2D" uid="uid://h0amuehfwx88" path="res://art/Background.png" id="3_iyx0m"]
+[ext_resource type="Texture2D" uid="uid://bs87xmtm23ryb" path="res://art/parallaxbg/CaveParallax/CaveParallaxFar.png" id="4_lpvoh"]
+[ext_resource type="Texture2D" uid="uid://bec5bq20ncgug" path="res://art/parallaxbg/CaveParallax/CaveParallaxMid.png" id="5_at5dv"]
+[ext_resource type="Texture2D" uid="uid://bcjitq6u378ur" path="res://art/parallaxbg/CaveParallax/LavaParallaxClose.png" id="6_jcd4p"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ppyta"]
 texture = ExtResource("1_bl13t")
@@ -165,18 +167,31 @@ sources/2 = SubResource("TileSetAtlasSource_ppyta")
 [node name="Level" type="Node2D" unique_id=270361057]
 texture_filter = 1
 
-[node name="Background" type="Sprite2D" parent="." unique_id=512762271]
-light_mask = 2
-position = Vector2(3, 7.5)
-scale = Vector2(1, 1.0585938)
-texture = ExtResource("3_iyx0m")
+[node name="CaveFar" type="Parallax2D" parent="." unique_id=50176589]
+texture_filter = 1
+repeat_size = Vector2(768, 256)
+repeat_times = 10
 
-[node name="Background2" type="Sprite2D" parent="." unique_id=1788926534]
-light_mask = 2
-position = Vector2(-765, 7.4110494)
-rotation = -3.1415925
-scale = Vector2(1, -1.0578988)
-texture = ExtResource("3_iyx0m")
+[node name="Sprite2D" type="Sprite2D" parent="CaveFar" unique_id=528525197]
+texture = ExtResource("4_lpvoh")
+
+[node name="CaveClose" type="Parallax2D" parent="." unique_id=2132740616]
+texture_filter = 1
+scroll_scale = Vector2(0.1, 0.1)
+repeat_size = Vector2(768, 256)
+repeat_times = 10
+
+[node name="Sprite2D" type="Sprite2D" parent="CaveClose" unique_id=504206073]
+texture = ExtResource("6_jcd4p")
+
+[node name="CaveMid" type="Parallax2D" parent="." unique_id=153317651]
+texture_filter = 1
+scroll_scale = Vector2(0.3, 0.3)
+repeat_size = Vector2(768, 256)
+repeat_times = 10
+
+[node name="Sprite2D" type="Sprite2D" parent="CaveMid" unique_id=1607904716]
+texture = ExtResource("5_at5dv")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=33864394]
 tile_map_data = PackedByteArray("AAD8/wMAAgAAAAQAAAD+/wMAAgABAAQAAAD9/wMAAgABAAEAAAD//wMAAgABAAEAAAAAAAMAAgABAAEAAAABAAMAAgABAAQAAAACAAMAAgABAAEAAAADAAMAAgABAAMAAAAEAAMAAgABAAEAAAAFAAMAAgABAAQAAAAGAAMAAgABAAEAAAAIAAMAAgABAAQAAAAHAAMAAgABAAMAAAALAAQAAgABAAMAAAAKAAQAAgAAAAQAAAAJAAMAAgACAAQAAAAMAAQAAgABAAMAAAAOAAQAAgABAAEAAAANAAQAAgABAAQAAAAPAAQAAgABAAQAAAAQAAQAAgABAAEAAAARAAQAAgACAAQAAAASAAMAAgAGAAEAAAATAAMAAgACAAMAAAATAAIAAgACAAEAAAASAAIAAgAAAAEAAAAIAP7/AgADAAQAAAAPAP//AgADAAQAAAA=")
@@ -186,3 +201,7 @@ tile_set = SubResource("TileSet_a1n5f")
 
 [node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=1217238770]
 zoom = Vector2(4.065, 4.065)
+limit_left = -385
+limit_top = -123
+limit_right = 707
+limit_bottom = 127
