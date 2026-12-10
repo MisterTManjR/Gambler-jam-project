@@ -1,4 +1,3 @@
-
 extends CharacterBody2D
 ##this is the script of the player [br]
 ## @tutorial(how enums works):             https://victorkarp.com/how-to-use-enums-in-the-godot-engine/
@@ -15,6 +14,7 @@ var dash_particles_counter = 0
 var dash_legth:int = 5 ## the speed of the dash
 var dash_dir:int ##the final position of the dash
 var can_move:bool = true## if it is false the character can't move
+var dash_cancel: bool = false##for dash-jump cancel mechanism
 const const_speed:int = 200## the maxium speed
 const jump:int = -350##the jump force
 const accel_speed:int = 4##the speed of the accel
@@ -44,6 +44,7 @@ func _physics_process(delta: float) -> void:
 	
 	
 	print("======================================")
+	dash_cancel = false
 #region of jump
 	print( can_move)
 	print(state == states.DASHING)
@@ -61,7 +62,7 @@ func _physics_process(delta: float) -> void:
 				# the jump happened so forget the buffered press
 				$"input buffer".stop()
 		# Handle jump.
-		if Input.is_action_just_pressed("jump"):
+		if Input.is_action_just_pressed("jump"):##extra check
 			$"input buffer".start()
 		
 		
@@ -103,9 +104,15 @@ func _physics_process(delta: float) -> void:
 	#dash_dir =  global_position.x * direction * 100
 	#print(dash_dir)
 	#print(can_move)
+	if state == states.DASHING and Input.is_action_just_pressed("jump"):##dash cancellation by jumping (QOL)
+		dash_cancel = true
+		$"dash timer".stop()
+		can_move = true
+		state = states.JUMPING
+		velocity.y = jump
 #endregion
 #region horizontal move region
-	if can_move:
+	if can_move and not dash_cancel:##extracheck
 		if direction:
 			sprite.scale.x = direction
 			@warning_ignore("narrowing_conversion")
@@ -125,13 +132,16 @@ func _physics_process(delta: float) -> void:
 	# so it doesnt restart from frame 0 every frame
 	$RayCast2D/PointLight2D.global_position = $RayCast2D.get_collision_point()
 	$RayCast2D/PointLight2D.visible = $RayCast2D.is_colliding()
-	if state == states.WALKING:
+	if state == states.DASHING:
+		sprite.play("dashing")
+	
+	elif state == states.WALKING:
 		
 		if accel >= 200:
 			sprite.play("running")
 		else:
 			sprite.play("walking")
-	if not is_on_floor():
+	elif not is_on_floor():
 		if velocity.y >= 0:
 			sprite.play("falling")
 			state = states.FALLING
@@ -139,7 +149,7 @@ func _physics_process(delta: float) -> void:
 			sprite.play("jumping")
 			state = states.JUMPING
 			
-	if is_on_floor() and not direction:
+	if is_on_floor() and not direction and state != states.DASHING:##fix a bug where when u press a nd d at the same time when dashing, it bugs.
 		if sprite.animation != "idle":
 			state = states.IDLE
 			sprite.play("idle")
@@ -150,9 +160,11 @@ func _physics_process(delta: float) -> void:
 func _process(delta: float) -> void:
 	
 	pass
-func update_animation_speed():## changes the speed of the walking animation based on the accel
+func update_animation_speed():## changes the speed of the walking & dashing animation based on the accel
 	if sprite.animation == "walking":
 		sprite.speed_scale = remap(accel, 0, 200, 0.5, 0.75)
+	elif sprite.animation == "dashing":
+		sprite.speed_scale = 2.5
 	else:
 		sprite.speed_scale = 1
 

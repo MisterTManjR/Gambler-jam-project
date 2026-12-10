@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bdexwk2kc2cuc" path="res://scripts/character.gd" id="1_pjt0s"]
 [ext_resource type="Texture2D" uid="uid://c3pujxrgfqyxf" path="res://art/IdleAnim.png" id="2_rkhd4"]
 [ext_resource type="Texture2D" uid="uid://68rnlyi1aelg" path="res://art/shadow.svg" id="3_lrhn5"]
+[ext_resource type="Texture2D" uid="uid://v223c55c6uh6" path="res://art/DashAnimTemp.png" id="4_0dpix"]
 [ext_resource type="Texture2D" uid="uid://3l4y3uugyvum" path="res://art/Falling.png" id="4_50cep"]
 [ext_resource type="Texture2D" uid="uid://do8wco14sx7ve" path="res://art/WalkingAnim.png" id="4_my7n2"]
 [ext_resource type="Texture2D" uid="uid://bgi31jred173t" path="res://art/Jumping.png" id="5_8yvht"]
@@ -41,6 +42,22 @@ anim_speed_max = 0.90999997
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wu84c"]
 size = Vector2(7, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bj47h"]
+atlas = ExtResource("4_0dpix")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4lh0q"]
+atlas = ExtResource("4_0dpix")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7qyni"]
+atlas = ExtResource("4_0dpix")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sougf"]
+atlas = ExtResource("4_0dpix")
+region = Rect2(96, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rkhd4"]
 atlas = ExtResource("2_rkhd4")
@@ -124,6 +141,23 @@ region = Rect2(64, 0, 32, 32)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_q034m"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bj47h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4lh0q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7qyni")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sougf")
+}],
+"loop": 1,
+"name": &"dashing",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_rkhd4")
@@ -294,7 +328,7 @@ offset = Vector2(0, 9.53)
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2122149818]
 position = Vector2(0, 1)
 sprite_frames = SubResource("SpriteFrames_q034m")
-animation = &"running"
+animation = &"dashing"
 speed_scale = 0.5
 
 [node name="GPUParticles2D2" type="GPUParticles2D" parent="." unique_id=1995062667]
