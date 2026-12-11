@@ -132,10 +132,11 @@ func _physics_process(delta: float) -> void:
 	# so it doesnt restart from frame 0 every frame
 	$RayCast2D/PointLight2D.global_position = $RayCast2D.get_collision_point()
 	$RayCast2D/PointLight2D.visible = $RayCast2D.is_colliding()
+	print(states.keys()[state], is_on_floor(), velocity.y)
 	if state == states.DASHING:
 		sprite.play("dashing")
 	
-	elif state == states.WALKING:
+	elif state == states.WALKING and is_on_floor():
 		
 		if accel >= 200:
 			sprite.play("running")
