@@ -165,6 +165,8 @@ func update_animation_speed():## changes the speed of the walking & dashing anim
 		sprite.speed_scale = remap(accel, 0, 200, 0.5, 0.75)
 	elif sprite.animation == "dashing":
 		sprite.speed_scale = 2.5
+	elif sprite.animation == "running":
+		sprite.speed_scale = 2
 	else:
 		sprite.speed_scale = 1
 
