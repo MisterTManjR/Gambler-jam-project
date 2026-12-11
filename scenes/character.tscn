@@ -3,19 +3,61 @@
 [ext_resource type="Script" uid="uid://bdexwk2kc2cuc" path="res://scripts/character.gd" id="1_pjt0s"]
 [ext_resource type="Texture2D" uid="uid://c3pujxrgfqyxf" path="res://art/IdleAnim.png" id="2_rkhd4"]
 [ext_resource type="Texture2D" uid="uid://68rnlyi1aelg" path="res://art/shadow.svg" id="3_lrhn5"]
+[ext_resource type="Texture2D" uid="uid://v223c55c6uh6" path="res://art/DashAnimTemp.png" id="4_0dpix"]
 [ext_resource type="Texture2D" uid="uid://3l4y3uugyvum" path="res://art/Falling.png" id="4_50cep"]
 [ext_resource type="Texture2D" uid="uid://do8wco14sx7ve" path="res://art/WalkingAnim.png" id="4_my7n2"]
 [ext_resource type="Texture2D" uid="uid://bgi31jred173t" path="res://art/Jumping.png" id="5_8yvht"]
-[ext_resource type="Texture2D" uid="uid://cg3cwmd2hxh7o" path="res://art/dash/Sprite-0001.png" id="5_irmqu"]
-[ext_resource type="Texture2D" uid="uid://c7adr7t651xf5" path="res://art/dash/Sprite-0002.png" id="6_7eonc"]
-[ext_resource type="Texture2D" uid="uid://b3lqw48ah36j2" path="res://art/dash/Sprite-0003.png" id="7_50cep"]
-[ext_resource type="Texture2D" uid="uid://ched16otu7m31" path="res://art/dash/Sprite-0004.png" id="8_8yvht"]
-[ext_resource type="Texture2D" uid="uid://n1knflx1gobx" path="res://art/dash/Sprite-0005.png" id="9_lagn4"]
-[ext_resource type="Texture2D" uid="uid://dgb5oho6y88oo" path="res://art/dash/Sprite-0006.png" id="10_x8k1v"]
+[ext_resource type="Texture2D" uid="uid://bjkx5nlr2ups3" path="res://art/dash circle.png" id="8_a5ia6"]
 [ext_resource type="Texture2D" uid="uid://cdrurucl4slre" path="res://art/dash.png" id="11_ih8y6"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_a4pmw"]
+particles_animation = true
+particles_anim_h_frames = 7
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Curve" id="Curve_irmqu"]
+_data = [Vector2(0, 0.3595506), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_a5ia6"]
+_data = [Vector2(0, 1), 0.0, -1.7718233, 0, 0, Vector2(1, 0.52808994), -1.0786512, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_2hyy3"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveXYZTexture" id="CurveXYZTexture_2hyy3"]
+curve_x = SubResource("Curve_irmqu")
+curve_y = SubResource("Curve_a5ia6")
+curve_z = SubResource("Curve_2hyy3")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_a1n5f"]
+particle_flag_inherit_emitter_scale = true
+gravity = Vector3(0, 0, 0)
+scale_curve = SubResource("CurveXYZTexture_2hyy3")
+anim_speed_min = 0.65999997
+anim_speed_max = 0.90999997
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wu84c"]
 size = Vector2(7, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bj47h"]
+atlas = ExtResource("4_0dpix")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4lh0q"]
+atlas = ExtResource("4_0dpix")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7qyni"]
+atlas = ExtResource("4_0dpix")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sougf"]
+atlas = ExtResource("4_0dpix")
+region = Rect2(96, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rkhd4"]
 atlas = ExtResource("2_rkhd4")
@@ -99,6 +141,23 @@ region = Rect2(64, 0, 32, 32)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_q034m"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bj47h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4lh0q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7qyni")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sougf")
+}],
+"loop": 1,
+"name": &"dashing",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_rkhd4")
@@ -190,40 +249,44 @@ animations = [{
 "speed": 23.0
 }]
 
-[sub_resource type="AnimatedTexture" id="AnimatedTexture_q034m"]
-resource_local_to_scene = true
-frames = 6
-speed_scale = 0.6
-frame_0/texture = ExtResource("5_irmqu")
-frame_1/texture = ExtResource("6_7eonc")
-frame_1/duration = 1.0
-frame_2/texture = ExtResource("7_50cep")
-frame_2/duration = 1.0
-frame_3/texture = ExtResource("8_8yvht")
-frame_3/duration = 1.0
-frame_4/texture = ExtResource("9_lagn4")
-frame_4/duration = 1.0
-frame_5/texture = ExtResource("10_x8k1v")
-frame_5/duration = 1.0
+[sub_resource type="Curve" id="Curve_5b218"]
+_data = [Vector2(0, 1), 0.0, -1.3446703, 0, 0, Vector2(1, 0), 0.4765593, 0.0, 0, 0]
+point_count = 2
+metadata/_snap_enabled = true
 
-[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_a4pmw"]
-particles_animation = true
-particles_anim_h_frames = 6
-particles_anim_v_frames = 1
-particles_anim_loop = false
+[sub_resource type="CurveTexture" id="CurveTexture_reeb4"]
+curve = SubResource("Curve_5b218")
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_a1n5f"]
+[sub_resource type="Curve" id="Curve_0dpix"]
+_data = [Vector2(1e-05, 0.37078655), 0.0, 0.0, 0, 0, Vector2(2e-05, 0.37078655), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_c0h5t"]
+curve = SubResource("Curve_0dpix")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_q034m"]
 particle_flag_disable_z = true
 gravity = Vector3(0, 0, 0)
-anim_speed_min = 0.90999997
-anim_speed_max = 0.90999997
+scale_curve = SubResource("CurveTexture_c0h5t")
+alpha_curve = SubResource("CurveTexture_reeb4")
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=296329757]
 script = ExtResource("1_pjt0s")
 
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=2039939665]
+light_mask = 0
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_a4pmw")
+emitting = false
+amount = 1
+texture = ExtResource("11_ih8y6")
+lifetime = 0.66
+one_shot = true
+process_material = SubResource("ParticleProcessMaterial_a1n5f")
+
 [node name="dash timer" type="Timer" parent="." unique_id=1795180255]
 unique_name_in_owner = true
-wait_time = 0.5
+wait_time = 0.3
 one_shot = true
 
 [node name="last dir" type="Timer" parent="." unique_id=269603623]
@@ -236,6 +299,10 @@ one_shot = true
 
 [node name="input buffer" type="Timer" parent="." unique_id=298978640]
 wait_time = 0.1
+one_shot = true
+
+[node name="dash coldown" type="Timer" parent="." unique_id=1406299803]
+wait_time = 0.66
 one_shot = true
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=1476448553]
@@ -261,22 +328,16 @@ offset = Vector2(0, 9.53)
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2122149818]
 position = Vector2(0, 1)
 sprite_frames = SubResource("SpriteFrames_q034m")
-animation = &"falling"
+animation = &"dashing"
 speed_scale = 0.5
 
-[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=850634305]
-position = Vector2(-174, 112)
-amount = 6
-texture = SubResource("AnimatedTexture_q034m")
-gravity = Vector2(0, 0)
-
-[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=2039939665]
-texture_filter = 1
-material = SubResource("CanvasItemMaterial_a4pmw")
-position = Vector2(-349, 88)
+[node name="GPUParticles2D2" type="GPUParticles2D" parent="." unique_id=1995062667]
+emitting = false
 amount = 1
-texture = ExtResource("11_ih8y6")
-lifetime = 0.4
-process_material = SubResource("ParticleProcessMaterial_a1n5f")
+texture = ExtResource("8_a5ia6")
+lifetime = 0.2
+one_shot = true
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_q034m")
 
 [connection signal="timeout" from="dash timer" to="." method="_on_dash_timer_timeout"]

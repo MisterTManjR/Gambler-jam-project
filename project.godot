@@ -13,7 +13,12 @@ config_version=5
 config/name="Pyrodamned"
 run/main_scene="uid://c6k5nnpbypshi"
 config/features=PackedStringArray("4.7", "GL Compatibility")
-config/icon="res://art/icon.svg"
+run/max_fps=20
+config/icon="uid://bs4bk6n0lr6xk"
+
+[autoload]
+
+Autoload="*uid://cluql6vbbjosx"
 
 [display]
 
@@ -31,7 +36,6 @@ enabled=PackedStringArray("res://addons/godot_super-wakatime/plugin.cfg")
 [file_customization]
 
 folder_colors={
-"res://addons/": "gray",
 "res://art/": "purple",
 "res://scenes/": "green",
 "res://scripts/": "red"
