@@ -2,6 +2,7 @@ extends CharacterBody2D
 ##this is the script of the player [br]
 ## @tutorial(how enums works):             https://victorkarp.com/how-to-use-enums-in-the-godot-engine/
 ## @tutorial(how document works):          https://docs.godotengine.org/en/latest/tutorials/scripting/gdscript/gdscript_documentation_comments.html#documenting-a-script
+var checkpoint_pos: Vector2
 var last_dir:int ##the dir of the last frame
 var last_last_dir ##an dir that only change when the direction change and is the same between frames
 var accel:int ##the change to velocity in horizontal movement
@@ -22,6 +23,7 @@ const accel_speed:int = 4##the speed of the accel
 
 func _ready() -> void:
 	Engine.time_scale = 1
+	checkpoint_pos = global_position ##set checkpoint
 	#var coyota_timer := Timer.new()
 	#coyota_timer.name = "coyota time"
 	#coyota_timer.one_shot = true
@@ -43,13 +45,13 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	
 	
-	print("======================================")
+	##print("======================================")
 	dash_cancel = false
 #region of jump
-	print( can_move)
-	print(state == states.DASHING)
+	##print( can_move)
+	##print(state == states.DASHING)
 	if  can_move:
-		print(345555)
+		##print(345555)
 		if not is_on_floor():
 			velocity += get_gravity() * delta
 			if not aldready_in_air:
@@ -132,7 +134,7 @@ func _physics_process(delta: float) -> void:
 	# so it doesnt restart from frame 0 every frame
 	$RayCast2D/PointLight2D.global_position = $RayCast2D.get_collision_point()
 	$RayCast2D/PointLight2D.visible = $RayCast2D.is_colliding()
-	print(states.keys()[state], is_on_floor(), velocity.y)
+	##print(states.keys()[state], is_on_floor(), velocity.y)
 	if state == states.DASHING:
 		sprite.play("dashing")
 	

@@ -284,7 +284,7 @@ gravity = Vector3(0, 0, 0)
 scale_curve = SubResource("CurveTexture_c0h5t")
 alpha_curve = SubResource("CurveTexture_reeb4")
 
-[node name="CharacterBody2D" type="CharacterBody2D" unique_id=296329757]
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=296329757 groups=["player"]]
 script = ExtResource("1_pjt0s")
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=2039939665]
