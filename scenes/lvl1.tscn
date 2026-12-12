@@ -1,13 +1,14 @@
 [gd_scene format=4 uid="uid://da87d7o8m58ho"]
 
-[ext_resource type="Texture2D" uid="uid://dhlpadtf0hrnw" path="res://art/tile map exterior 3.png" id="2_xmh5c"]
-[ext_resource type="PackedScene" uid="uid://qbky1xtmntd5" path="res://scenes/character.tscn" id="3_g83ud"]
-[ext_resource type="PackedScene" uid="uid://cceu1unm3qtnf" path="res://scenes/checkpoint.tscn" id="4_g83ud"]
-[ext_resource type="PackedScene" uid="uid://ch4i01cjwt5ho" path="res://scenes/spike.tscn" id="4_xmh5c"]
-[ext_resource type="PackedScene" uid="uid://cv6u7qs7vrong" path="res://scenes/BouncePad.tscn" id="5_g83ud"]
+[ext_resource type="Texture2D" uid="uid://dhlpadtf0hrnw" path="res://art/tile map exterior 3.png" id="1_6sqmo"]
+[ext_resource type="PackedScene" uid="uid://qbky1xtmntd5" path="res://scenes/character.tscn" id="2_xefiq"]
+[ext_resource type="PackedScene" uid="uid://ch4i01cjwt5ho" path="res://scenes/spike.tscn" id="3_5hd7q"]
+[ext_resource type="PackedScene" uid="uid://cceu1unm3qtnf" path="res://scenes/checkpoint.tscn" id="4_ioy78"]
+[ext_resource type="PackedScene" uid="uid://cv6u7qs7vrong" path="res://scenes/BouncePad.tscn" id="5_aguo0"]
+[ext_resource type="PackedScene" uid="uid://cw8dji6hnh42" path="res://scenes/KillZone.tscn" id="6_6j3wd"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ppyta"]
-texture = ExtResource("2_xmh5c")
+texture = ExtResource("1_6sqmo")
 margins = Vector2i(3, 6)
 texture_region_size = Vector2i(17, 16)
 0:1/0 = 0
@@ -171,7 +172,7 @@ texture_filter = 1
 tile_map_data = PackedByteArray("AAD8/wMAAgAAAAQAAAD+/wMAAgABAAQAAAD9/wMAAgABAAEAAAD//wMAAgABAAEAAAAAAAMAAgABAAEAAAABAAMAAgABAAQAAAACAAMAAgABAAEAAAADAAMAAgABAAMAAAAEAAMAAgABAAEAAAAFAAMAAgABAAQAAAAGAAMAAgABAAEAAAAIAAMAAgABAAQAAAAHAAMAAgABAAMAAAALAAQAAgABAAMAAAAKAAQAAgAAAAQAAAAJAAMAAgACAAQAAAAMAAQAAgABAAMAAAAOAAQAAgABAAEAAAANAAQAAgABAAQAAAAPAAQAAgABAAQAAAAQAAQAAgABAAEAAAARAAQAAgACAAQAAAASAAMAAgAGAAEAAAATAAMAAgACAAMAAAATAAIAAgACAAEAAAASAAIAAgAAAAEAAAAIAP7/AgADAAQAAAAPAP//AgADAAQAAAAEAAIAAQAAAAEAAAAFAAIAAQAAAAEAAAAGAAIAAQAAAAEAAAA=")
 tile_set = SubResource("TileSet_a1n5f")
 
-[node name="CharacterBody2D" parent="." unique_id=296329757 instance=ExtResource("3_g83ud")]
+[node name="CharacterBody2D" parent="." unique_id=296329757 instance=ExtResource("2_xefiq")]
 texture_filter = 1
 position = Vector2(0, 39)
 
@@ -179,17 +180,20 @@ position = Vector2(0, 39)
 position = Vector2(6, -4)
 zoom = Vector2(4.065, 4.065)
 
-[node name="Spike" parent="." unique_id=1391956255 instance=ExtResource("4_xmh5c")]
+[node name="Spike" parent="." unique_id=1391956255 instance=ExtResource("3_5hd7q")]
 position = Vector2(51, 45)
 
-[node name="Spike2" parent="." unique_id=1538832471 instance=ExtResource("4_xmh5c")]
+[node name="Spike2" parent="." unique_id=1538832471 instance=ExtResource("3_5hd7q")]
 position = Vector2(62, 45)
 
-[node name="Spike3" parent="." unique_id=537559880 instance=ExtResource("4_xmh5c")]
+[node name="Spike3" parent="." unique_id=537559880 instance=ExtResource("3_5hd7q")]
 position = Vector2(73, 45)
 
-[node name="Checkpoint" parent="." unique_id=1982535773 instance=ExtResource("4_g83ud")]
+[node name="Checkpoint" parent="." unique_id=1982535773 instance=ExtResource("4_ioy78")]
 position = Vector2(24, 48)
 
-[node name="BouncePad" parent="." unique_id=1701186719 instance=ExtResource("5_g83ud")]
+[node name="BouncePad" parent="." unique_id=1701186719 instance=ExtResource("5_aguo0")]
 position = Vector2(71, -12)
+
+[node name="KillZone" parent="." unique_id=397063350 instance=ExtResource("6_6j3wd")]
+position = Vector2(21, 113)
