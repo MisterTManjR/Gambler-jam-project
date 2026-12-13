@@ -12,6 +12,7 @@ enum states {IDLE, JUMPING, WALKING, DASHING, FALLING, DIE}## the posible states
 ##the actual state of the character the state could be idle, jumping, walking, dashing, falling, die[br][br]
 ## for ACCESING the actual state use: "states.keys()[state]"[br]for use it for an EVALUATION use: "state == states.{PUT_HERE_THE_STATE}"[br]for CHANGE it use: "state = states.{PUT_HERE_THE_STATE}"
 var state = states.IDLE 
+var aldready_jumped = false##count for the doble jump
 var dash_legth:int = 5 ## the speed of the dash
 var dash_dir:int ##the final position of the dash
 var can_move:bool = true## if it is false the character can't move
@@ -52,30 +53,47 @@ func _physics_process(delta: float) -> void:
 	##print( can_move)
 	##print(state == states.DASHING)
 	if  can_move:
+		velocity += get_gravity() * delta
 		##print(345555)
 		if not is_on_floor():
-			velocity += get_gravity() * delta
+			
 			if not aldready_in_air:
 					aldready_in_air = true
-			$"coyota time".start()
+			
 		else:
+			$"coyota time".start()
+			aldready_jumped = false
 			aldready_in_air = false
 			if not $"input buffer".is_stopped():
 				velocity.y = jump
+				
 				# the jump happened so forget the buffered press
+				$"coyota time".stop()
 				$"input buffer".stop()
 		# Handle jump.
-		if Input.is_action_just_pressed("jump"):##extra check
+		if Input.is_action_just_pressed("jump") and is_on_floor():##extra check
 			$"input buffer".start()
+		elif  Input.is_action_just_pressed("jump")  and (not $"coyota time".is_stopped() or $"Area of detect infinite jump".has_overlapping_areas()):
+			velocity.y = jump
+			$"coyota time".stop()
+			$"input buffer".stop()
+			velocity.y = jump
+			state = states.JUMPING
+			accel = 250
 		
-		
+		elif Input.is_action_just_pressed("jump") and not aldready_jumped and $"coyota time".is_stopped():
+			velocity.y = jump
+			$"coyota time".stop()
+			aldready_jumped =true
+			$"input buffer".stop()
 			velocity.y = jump
 			state = states.JUMPING
 			accel = 250
 			$"coyota time".stop()
 		# the jump happened so forget the buffered press
-		
+	
 			aldready_in_air = true
+	print(not $"coyota time".is_stopped())
 #endregion
 #region direction
 	var direction := Input.get_axis("a", "d")##the direction of the input a and d

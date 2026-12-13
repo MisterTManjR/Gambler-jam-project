@@ -6,6 +6,8 @@
 [ext_resource type="PackedScene" uid="uid://cceu1unm3qtnf" path="res://scenes/checkpoint.tscn" id="4_ioy78"]
 [ext_resource type="PackedScene" uid="uid://cv6u7qs7vrong" path="res://scenes/BouncePad.tscn" id="5_aguo0"]
 [ext_resource type="PackedScene" uid="uid://cw8dji6hnh42" path="res://scenes/KillZone.tscn" id="6_6j3wd"]
+[ext_resource type="PackedScene" uid="uid://crgwvcqnd4alg" path="res://scenes/infinite_jump.tscn" id="7_hp87r"]
+[ext_resource type="PackedScene" uid="uid://dyhmmwsqovbs7" path="res://scenes/custom_gravity.tscn" id="8_mvjca"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ppyta"]
 texture = ExtResource("1_6sqmo")
@@ -280,7 +282,7 @@ sources/2 = SubResource("TileSetAtlasSource_ppyta")
 texture_filter = 1
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=33864394]
-tile_map_data = PackedByteArray("AAD8/wMAAgAAAAQAAAD+/wMAAgABAAQAAAD9/wMAAgABAAQAAAD//wMAAgABAAQAAAAAAAMAAgABAAQAAAABAAMAAgABAAQAAAACAAMAAgABAAQAAAADAAMAAgABAAQAAAAEAAMAAgABAAQAAAAFAAMAAgABAAQAAAAGAAMAAgABAAQAAAAIAAMAAgABAAQAAAAHAAMAAgABAAQAAAALAAQAAgABAAQAAAAKAAQAAgAAAAQAAAAJAAMAAgACAAQAAAAMAAQAAgABAAQAAAAOAAQAAgABAAQAAAANAAQAAgABAAQAAAAPAAQAAgABAAQAAAAQAAQAAgABAAQAAAARAAQAAgACAAQAAAASAAMAAgAAAAMAAAATAAMAAgACAAMAAAATAAIAAgACAAEAAAASAAIAAgAAAAEAAAAIAP7/AgADAAQAAAAPAP//AgADAAQAAAAUAAIAAgABAAQAAAAVAAIAAgABAAQAAAAWAAIAAgABAAQAAAAXAAIAAgABAAQAAAAYAAIAAgABAAQAAAAZAAIAAgABAAQAAAAaAAIAAgABAAQAAAAbAAIAAgABAAQAAAAcAAIAAgABAAQAAAAdAAIAAgABAAQAAAAeAAIAAgABAAQAAAAfAAIAAgABAAQAAAAgAAIAAgABAAQAAAAhAAIAAgABAAQAAAAiAAIAAgABAAQAAAAjAAIAAgABAAQAAAAkAAIAAgACAAQAAAAfAPr/AgAAAAEAAAAfAPv/AgAAAAMAAAAgAPv/AgACAAMAAAAgAPr/AgAHAAQAAAAhAPr/AgACAAQAAAA=")
+tile_map_data = PackedByteArray("AAD8/wMAAgAAAAQAAAD+/wMAAgABAAQAAAD9/wMAAgABAAQAAAD//wMAAgABAAQAAAAAAAMAAgABAAQAAAABAAMAAgABAAQAAAACAAMAAgABAAQAAAADAAMAAgABAAQAAAAEAAMAAgABAAQAAAAFAAMAAgABAAQAAAAGAAMAAgABAAQAAAAIAAMAAgABAAQAAAAHAAMAAgABAAQAAAALAAQAAgABAAQAAAAKAAQAAgAAAAQAAAAJAAMAAgACAAQAAAAMAAQAAgABAAQAAAAOAAQAAgABAAQAAAANAAQAAgABAAQAAAAPAAQAAgABAAQAAAAQAAQAAgABAAQAAAARAAQAAgACAAQAAAASAAMAAgAAAAMAAAATAAMAAgACAAMAAAATAAIAAgACAAEAAAASAAIAAgAAAAEAAAAIAP7/AgADAAQAAAAPAP//AgADAAQAAAAUAAIAAgABAAQAAAAVAAIAAgABAAQAAAAWAAIAAgABAAQAAAAXAAIAAgABAAQAAAAYAAIAAgABAAQAAAAZAAIAAgABAAQAAAAaAAIAAgABAAQAAAAbAAIAAgABAAQAAAAcAAIAAgABAAQAAAAdAAIAAgABAAQAAAAeAAIAAgABAAQAAAAfAAIAAgABAAQAAAAgAAIAAgABAAQAAAAhAAIAAgABAAQAAAAiAAIAAgABAAQAAAAjAAIAAgABAAQAAAAkAAIAAgABAAQAAAAfAPr/AgAAAAEAAAAfAPv/AgAAAAMAAAAgAPv/AgACAAMAAAAgAPr/AgAHAAQAAAAhAPr/AgACAAQAAAAlAAIAAgABAAMAAAAlAAEAAgAEAAIAAAAmAAEAAgABAAEAAAAnAAEAAgABAAEAAAAoAAEAAgABAAEAAAAmAAIAAgABAAMAAAAnAAIAAgAHAAMAAAAoAAIAAgABAAMAAAApAAIAAgACAAMAAAAqAAIAAgABAAQAAAApAAEAAgACAAEAAAArAAIAAgACAAQAAAApAP3/AgADAAQAAAAmAP3/AgADAAQAAAA=")
 tile_set = SubResource("TileSet_a1n5f")
 
 [node name="CharacterBody2D" parent="." unique_id=296329757 instance=ExtResource("2_xefiq")]
@@ -306,10 +308,12 @@ metadata/_scene_painted = true
 
 [node name="BouncePad" parent="Node" unique_id=1701186719 instance=ExtResource("5_aguo0")]
 position = Vector2(80, 8)
+desactivate = true
 metadata/_scene_painted = true
 
 [node name="BouncePad2" parent="Node" unique_id=1058104246 instance=ExtResource("5_aguo0")]
 position = Vector2(100, -68)
+desactivate = true
 metadata/_scene_painted = true
 
 [node name="BouncePad3" parent="Node" unique_id=1841639920 instance=ExtResource("5_aguo0")]
@@ -318,6 +322,7 @@ metadata/_scene_painted = true
 
 [node name="BouncePad4" parent="Node" unique_id=11245781 instance=ExtResource("5_aguo0")]
 position = Vector2(52, -180)
+desactivate = true
 metadata/_scene_painted = true
 
 [node name="BouncePad5" parent="Node" unique_id=1426413369 instance=ExtResource("5_aguo0")]
@@ -326,6 +331,7 @@ metadata/_scene_painted = true
 
 [node name="BouncePad6" parent="Node" unique_id=1712715252 instance=ExtResource("5_aguo0")]
 position = Vector2(-296, -140)
+double_jump = false
 metadata/_scene_painted = true
 
 [node name="BouncePad7" parent="Node" unique_id=487684818 instance=ExtResource("5_aguo0")]
@@ -333,7 +339,7 @@ position = Vector2(308, -204)
 metadata/_scene_painted = true
 
 [node name="Checkpoint" parent="Node" unique_id=1982535773 instance=ExtResource("4_ioy78")]
-position = Vector2(200, 60)
+position = Vector2(200, 64)
 metadata/_scene_painted = true
 
 [node name="Checkpoint2" parent="Node" unique_id=666670199 instance=ExtResource("4_ioy78")]
@@ -341,9 +347,23 @@ position = Vector2(264, -16)
 metadata/_scene_painted = true
 
 [node name="Checkpoint3" parent="Node" unique_id=139810994 instance=ExtResource("4_ioy78")]
-position = Vector2(336, 28)
+position = Vector2(336, 32)
 metadata/_scene_painted = true
 
 [node name="BouncePad8" parent="Node" unique_id=1840537609 instance=ExtResource("5_aguo0")]
 position = Vector2(468, -32)
 metadata/_scene_painted = true
+
+[node name="BouncePad9" parent="Node" unique_id=1052586511 instance=ExtResource("5_aguo0")]
+position = Vector2(-40, 20)
+double_jump = false
+metadata/_scene_painted = true
+
+[node name="infinite jump" parent="Node" unique_id=379786990 instance=ExtResource("7_hp87r")]
+position = Vector2(488, -112)
+scale = Vector2(-13.568435, 15.708956)
+
+[node name="custom gravity" parent="." unique_id=1134354550 instance=ExtResource("8_mvjca")]
+position = Vector2(686, -74)
+scale = Vector2(5.5049205, 10.196062)
+gravity_dir = Vector2(0, -1)

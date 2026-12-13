@@ -2,11 +2,9 @@
 
 [ext_resource type="Script" uid="uid://bevhbqj2x11xm" path="res://scripts/bounce_pad.gd" id="1_t4p4b"]
 [ext_resource type="Texture2D" uid="uid://bxbnujq3pffss" path="res://art/BouncePad.png" id="2_1b4ob"]
+[ext_resource type="Texture2D" uid="uid://cya2v1nqct676" path="res://art/BouncePad2.png" id="3_1b4ob"]
 [ext_resource type="Texture2D" uid="uid://dgcdnyc22v1f5" path="res://art/BouncePadtemp.png" id="3_qr6ky"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_bu1b5"]
-atlas = ExtResource("2_1b4ob")
-region = Rect2(0, 0, 32, 32)
+[ext_resource type="Texture2D" uid="uid://cgehiwgq5yk6w" path="res://art/point.png" id="5_qr6ky"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_74nqg"]
 atlas = ExtResource("2_1b4ob")
@@ -32,12 +30,15 @@ region = Rect2(0, 0, 32, 32)
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_bu1b5")
-}, {
-"duration": 1.0,
 "texture": SubResource("AtlasTexture_74nqg")
 }, {
-"duration": 1.0,
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_xhh3f")
+}, {
+"duration": 30.0,
+"texture": ExtResource("3_1b4ob")
+}, {
+"duration": 2.0,
 "texture": SubResource("AtlasTexture_xhh3f")
 }, {
 "duration": 1.0,
@@ -48,7 +49,30 @@ animations = [{
 }],
 "loop": 0,
 "name": &"active",
-"speed": 5.0
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_74nqg")
+}, {
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_xhh3f")
+}, {
+"duration": 3.0,
+"texture": ExtResource("3_1b4ob")
+}, {
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_xhh3f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lys8o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0eaou")
+}],
+"loop": 0,
+"name": &"active_2",
+"speed": 2.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -62,16 +86,38 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pwycd"]
 size = Vector2(26, 6)
 
+[sub_resource type="Gradient" id="Gradient_bu1b5"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_q034m"]
+gradient = SubResource("Gradient_bu1b5")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_a1n5f"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+emission_shape_offset = Vector3(0.645, 0, 0)
+emission_shape = 3
+emission_box_extents = Vector3(24.215, 10.945, 0.53)
+gravity = Vector3(0, 0, 0)
+radial_accel_min = -24.530003
+radial_accel_max = -2.2351742e-06
+color_ramp = SubResource("GradientTexture1D_q034m")
+
 [node name="BouncePad" type="Area2D" unique_id=1701186719]
 script = ExtResource("1_t4p4b")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1865153109]
 sprite_frames = SubResource("SpriteFrames_dtokt")
-animation = &"active"
+animation = &"active_2"
 speed_scale = 3.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=167980410]
 position = Vector2(0, 5)
 shape = SubResource("RectangleShape2D_pwycd")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1412888096]
+position = Vector2(0, 8)
+texture = ExtResource("5_qr6ky")
+process_material = SubResource("ParticleProcessMaterial_a1n5f")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

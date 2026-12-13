@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://crgwvcqnd4alg"]
+
+[ext_resource type="Texture2D" uid="uid://0nj7lj6bjakg" path="res://art/cuBE.PNG" id="1_y2jvf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q034m"]
+size = Vector2(21.3, 21.3)
+
+[node name="infinite jump" type="Area2D" unique_id=379786990]
+collision_layer = 16
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=120712368]
+shape = SubResource("RectangleShape2D_q034m")
+
+[node name="Sprite2D" type="Sprite2D" parent="CollisionShape2D" unique_id=900348548]
+modulate = Color(0.9999915, 0.41993895, 0.40341184, 0.5058824)
+z_index = -2
+scale = Vector2(10.645, 10.645)
+texture = ExtResource("1_y2jvf")

@@ -6,9 +6,9 @@
 [ext_resource type="Texture2D" uid="uid://v223c55c6uh6" path="res://art/DashAnimTemp.png" id="4_0dpix"]
 [ext_resource type="Texture2D" uid="uid://do8wco14sx7ve" path="res://art/WalkingAnim.png" id="4_my7n2"]
 [ext_resource type="Texture2D" uid="uid://dxkw0yv1f2uv3" path="res://art/death.png" id="5_2hyy3"]
-[ext_resource type="Texture2D" uid="uid://kaykw8wuj3tu" path="res://art/Falling-sheet.png" id="6_0dpix"]
-[ext_resource type="Texture2D" uid="uid://clyh8pdjcap4v" path="res://art/Jumping-sheet.png" id="7_2hyy3"]
+[ext_resource type="Texture2D" uid="uid://3l4y3uugyvum" path="res://art/Falling.png" id="7_2hyy3"]
 [ext_resource type="Texture2D" uid="uid://bjkx5nlr2ups3" path="res://art/dash circle.png" id="8_a5ia6"]
+[ext_resource type="Texture2D" uid="uid://bgi31jred173t" path="res://art/Jumping.png" id="8_irmqu"]
 [ext_resource type="Texture2D" uid="uid://cdrurucl4slre" path="res://art/dash.png" id="11_ih8y6"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_a4pmw"]
@@ -112,10 +112,6 @@ region = Rect2(192, 0, 32, 32)
 atlas = ExtResource("2_rkhd4")
 region = Rect2(0, 0, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_x8k1v"]
-atlas = ExtResource("6_0dpix")
-region = Rect2(0, 0, 32, 32)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_lrhn5"]
 atlas = ExtResource("2_rkhd4")
 region = Rect2(0, 0, 32, 32)
@@ -167,10 +163,6 @@ region = Rect2(352, 0, 32, 32)
 [sub_resource type="AtlasTexture" id="AtlasTexture_lagn4"]
 atlas = ExtResource("2_rkhd4")
 region = Rect2(384, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_u0pwc"]
-atlas = ExtResource("7_2hyy3")
-region = Rect2(0, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cicko"]
 atlas = ExtResource("4_my7n2")
@@ -266,7 +258,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_x8k1v")
+"texture": ExtResource("7_2hyy3")
 }],
 "loop": 1,
 "name": &"falling",
@@ -318,7 +310,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_u0pwc")
+"texture": ExtResource("8_irmqu")
 }],
 "loop": 1,
 "name": &"jumping",
@@ -449,6 +441,9 @@ gravity = Vector3(0, 0, 0)
 scale_curve = SubResource("CurveTexture_c0h5t")
 alpha_curve = SubResource("CurveTexture_reeb4")
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a1n5f"]
+size = Vector2(28, 26)
+
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=296329757 groups=["player"]]
 script = ExtResource("1_pjt0s")
 
@@ -473,7 +468,7 @@ wait_time = 0.1
 one_shot = true
 
 [node name="coyota time" type="Timer" parent="." unique_id=663457605]
-wait_time = 0.1
+wait_time = 0.15
 one_shot = true
 
 [node name="input buffer" type="Timer" parent="." unique_id=298978640]
@@ -506,6 +501,7 @@ offset = Vector2(0, 9.53)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2122149818]
 sprite_frames = SubResource("SpriteFrames_q034m")
+animation = &"jumping"
 speed_scale = 5.0
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1198792409]
@@ -522,7 +518,7 @@ process_material = SubResource("ParticleProcessMaterial_q034m")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1175951944]
 position = Vector2(6, -4)
-zoom = Vector2(4.065, 4.065)
+zoom = Vector2(3, 3)
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1277771297]
 visible = false
@@ -533,5 +529,13 @@ offset_top = -51122.0
 offset_right = 135908.0
 offset_bottom = 82610.0
 color = Color(0, 0, 0, 1)
+
+[node name="Area of detect infinite jump" type="Area2D" parent="." unique_id=1143494582]
+collision_layer = 0
+collision_mask = 16
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area of detect infinite jump" unique_id=370757449]
+shape = SubResource("RectangleShape2D_a1n5f")
 
 [connection signal="timeout" from="dash timer" to="." method="_on_dash_timer_timeout"]

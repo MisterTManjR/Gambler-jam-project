@@ -41,6 +41,9 @@ border_width_right = 3
 border_width_bottom = 3
 border_color = Color(0, 0, 0, 1)
 
+[sub_resource type="LabelSettings" id="LabelSettings_a1n5f"]
+font = ExtResource("1_p0wlc")
+
 [sub_resource type="Animation" id="Animation_bqqt6"]
 length = 0.001
 tracks/0/type = "value"
@@ -115,16 +118,6 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/margin_top = 55
 
-[node name="Label" type="Label" parent="MarginContainer/Panel/MarginContainer" unique_id=200838869]
-z_index = 1
-texture_filter = 1
-layout_mode = 2
-offset_transform_enabled = true
-offset_transform_position = Vector2(5, 240)
-offset_transform_visual_only = false
-theme_override_fonts/font = ExtResource("1_p0wlc")
-text = "W.I.P: More levels to be added"
-
 [node name="Button" type="Button" parent="MarginContainer/Panel" unique_id=577861558]
 layout_mode = 1
 offset_right = 134.0
@@ -133,14 +126,20 @@ theme = ExtResource("1_3shnc")
 theme_override_font_sizes/font_size = 34
 text = "exit"
 
-[node name="Panel" type="Panel" parent="MarginContainer/Panel" unique_id=1365165007]
-layout_mode = 0
-offset_top = 52.0
-offset_right = 1047.0
-offset_bottom = 578.0
+[node name="MarginContainer2" type="MarginContainer" parent="MarginContainer/Panel" unique_id=1522849565]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_top = 56
+
+[node name="Panel" type="Panel" parent="MarginContainer/Panel/MarginContainer2" unique_id=1365165007]
+layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_4t8cu")
 
-[node name="LevelButton" type="Button" parent="MarginContainer/Panel/Panel" unique_id=2002052126]
+[node name="LevelButton" type="Button" parent="MarginContainer/Panel/MarginContainer2/Panel" unique_id=2002052126]
 layout_mode = 1
 offset_left = 15.0
 offset_top = 9.0
@@ -150,6 +149,18 @@ theme = ExtResource("1_3shnc")
 theme_override_font_sizes/font_size = 34
 text = "level 1
 "
+
+[node name="Label" type="Label" parent="MarginContainer/Panel/MarginContainer2/Panel" unique_id=691053532]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -16.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "W.I.P: More levels to be added"
+label_settings = SubResource("LabelSettings_a1n5f")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=349693969]
 z_index = 2
@@ -168,5 +179,5 @@ color = Color(0, 0, 0, 0)
 libraries/ = SubResource("AnimationLibrary_2epne")
 
 [connection signal="button_up" from="MarginContainer/Panel/Button" to="." method="_on_button_button_up"]
-[connection signal="button_up" from="MarginContainer/Panel/Panel/LevelButton" to="." method="_on_level_button_button_up"]
+[connection signal="button_up" from="MarginContainer/Panel/MarginContainer2/Panel/LevelButton" to="." method="_on_level_button_button_up"]
 [connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

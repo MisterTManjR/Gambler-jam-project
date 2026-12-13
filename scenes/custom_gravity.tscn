@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://dyhmmwsqovbs7"]
+
+[ext_resource type="Script" uid="uid://brbxp7kdg0edk" path="res://scenes/custom_gravity.gd" id="1_23vov"]
+[ext_resource type="Texture2D" uid="uid://0nj7lj6bjakg" path="res://art/cuBE.PNG" id="1_iscbc"]
+[ext_resource type="Texture2D" uid="uid://cgehiwgq5yk6w" path="res://art/point.png" id="3_p844i"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q034m"]
+size = Vector2(21.3, 21.3)
+
+[sub_resource type="Gradient" id="Gradient_bu1b5"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_q034m"]
+gradient = SubResource("Gradient_bu1b5")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_23vov"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(10.5, 10.5, 0)
+spread = 0.0
+gravity = Vector3(0, 0, 0)
+color_ramp = SubResource("GradientTexture1D_q034m")
+
+[node name="custom gravity" type="Area2D" unique_id=379786990]
+collision_layer = 0
+gravity_space_override = 3
+script = ExtResource("1_23vov")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=120712368]
+self_modulate = Color(1, 1, 1, 0)
+shape = SubResource("RectangleShape2D_q034m")
+
+[node name="Sprite2D" type="Sprite2D" parent="CollisionShape2D" unique_id=900348548]
+modulate = Color(1, 1, 0.40392157, 0.5058824)
+z_index = -2
+scale = Vector2(10.645, 10.645)
+texture = ExtResource("1_iscbc")
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1297443644]
+modulate = Color(1, 1, 0.68235296, 1)
+texture = ExtResource("3_p844i")
+process_material = SubResource("ParticleProcessMaterial_23vov")
