@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://cceu1unm3qtnf"]
 
-[ext_resource type="Script" uid="uid://c1x1yw1kethj" path="res://scripts/checkpoint.gd" id="1_ywqth"]
-[ext_resource type="Texture2D" uid="uid://yxtg7aboys8f" path="res://art/checkpoint.png" id="1_yyywg"]
-[ext_resource type="Texture2D" uid="uid://cgehiwgq5yk6w" path="res://art/point.png" id="3_vsimk"]
+[ext_resource type="Script" uid="uid://c1x1yw1kethj" path="res://scripts/checkpoint.gd" id="1_l2lju"]
+[ext_resource type="Texture2D" uid="uid://cgehiwgq5yk6w" path="res://art/point.png" id="2_8llkt"]
+[ext_resource type="Texture2D" uid="uid://yxtg7aboys8f" path="res://art/checkpoint.png" id="3_jvlpv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pwycd"]
 size = Vector2(31, 577)
@@ -27,24 +27,24 @@ hue_variation_min = -0.050000023
 hue_variation_max = 0.049999975
 
 [node name="Checkpoint" type="Area2D" unique_id=1982535773]
-script = ExtResource("1_ywqth")
+script = ExtResource("1_l2lju")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=247399547]
-position = Vector2(-2.5, -252.5)
+position = Vector2(-1, -278)
 shape = SubResource("RectangleShape2D_pwycd")
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=43881094]
 position = Vector2(0, -265)
 emitting = false
 amount = 211
-texture = ExtResource("3_vsimk")
+texture = ExtResource("2_8llkt")
 one_shot = true
 explosiveness = 1.0
 visibility_rect = Rect2(-1000, -1000, 2000, 2000)
 process_material = SubResource("ParticleProcessMaterial_a1n5f")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=321092981]
-position = Vector2(-2.5, -81)
-texture = ExtResource("1_yyywg")
+position = Vector2(-1, -5)
+texture = ExtResource("3_jvlpv")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

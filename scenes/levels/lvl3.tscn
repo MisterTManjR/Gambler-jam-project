@@ -1,0 +1,678 @@
+[gd_scene format=4 uid="uid://b4dgv0pd4qvjr"]
+
+[ext_resource type="PackedScene" uid="uid://qbky1xtmntd5" path="res://scenes/character.tscn" id="1_6pcyv"]
+[ext_resource type="PackedScene" uid="uid://cw8dji6hnh42" path="res://scenes/KillZone.tscn" id="2_ffovj"]
+[ext_resource type="PackedScene" uid="uid://dghcx84hkaxb2" path="res://scenes/JumpInd.tscn" id="3_a4dsd"]
+[ext_resource type="PackedScene" uid="uid://b8kyo8bkxrgx3" path="res://scenes/GravInd.tscn" id="4_hne11"]
+[ext_resource type="Texture2D" uid="uid://dhlpadtf0hrnw" path="res://art/tile map exterior 3.png" id="5_24hxy"]
+[ext_resource type="PackedScene" uid="uid://cv6u7qs7vrong" path="res://scenes/props/BouncePad.tscn" id="6_t20ar"]
+[ext_resource type="PackedScene" uid="uid://ch4i01cjwt5ho" path="res://scenes/props/spike.tscn" id="7_xslm7"]
+[ext_resource type="PackedScene" uid="uid://crgwvcqnd4alg" path="res://scenes/props/infinite_jump.tscn" id="8_hne11"]
+[ext_resource type="PackedScene" uid="uid://dyhmmwsqovbs7" path="res://scenes/props/custom_gravity.tscn" id="9_24hxy"]
+[ext_resource type="PackedScene" uid="uid://cceu1unm3qtnf" path="res://scenes/props/checkpoint.tscn" id="10_t20ar"]
+[ext_resource type="PackedScene" uid="uid://banb5l0i47isv" path="res://scenes/props/end.tscn" id="11_24hxy"]
+[ext_resource type="PackedScene" uid="uid://dwk775pcdjp3" path="res://scenes/props/pause.tscn" id="12_t20ar"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ppyta"]
+texture = ExtResource("5_24hxy")
+margins = Vector2i(3, 6)
+texture_region_size = Vector2i(17, 16)
+0:1/0 = 0
+0:1/0/terrain_set = 0
+0:1/0/terrain = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8.5, -8, 8.5, -8, 8.5, 8, -8.5, 8)
+0:1/0/terrains_peering_bit/right_side = 0
+0:1/0/terrains_peering_bit/bottom_right_corner = 0
+0:1/0/terrains_peering_bit/bottom_side = 0
+1:1/0 = 0
+1:1/0/terrain_set = 0
+1:1/0/terrain = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8.5, -8, 8.5, -8, 8.5, 8, -8.5, 8)
+1:1/0/terrains_peering_bit/right_side = 0
+1:1/0/terrains_peering_bit/bottom_right_corner = 0
+1:1/0/terrains_peering_bit/bottom_side = 0
+1:1/0/terrains_peering_bit/bottom_left_corner = 0
+1:1/0/terrains_peering_bit/left_side = 0
+2:1/0 = 0
+2:1/0/terrain_set = 0
+2:1/0/terrain = 0
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8.5, -8, 8.5, -8, 8.5, 8, -8.5, 8)
+2:1/0/terrains_peering_bit/bottom_side = 0
+2:1/0/terrains_peering_bit/bottom_left_corner = 0
+2:1/0/terrains_peering_bit/left_side = 0
+3:1/0 = 0
+3:1/0/terrain_set = 0
+3:1/0/terrain = 0
+3:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8.5, -8, 8.5, -8, 8.5, 8, -8.5, 8)
+3:1/0/terrains_peering_bit/bottom_side = 0
+4:1/0 = 0
+4:1/0/terrain_set = 0
+4:1/0/terrain = 0
+4:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8.5, -8, 8.5, -8, 8.5, 8, -8.5, 8)
+4:1/0/terrains_peering_bit/right_side = 0
+4:1/0/terrains_peering_bit/bottom_side = 0
+4:1/0/terrains_peering_bit/bottom_left_corner = 0
+4:1/0/terrains_peering_bit/left_side = 0
+4:1/0/terrains_peering_bit/top_left_corner = 0
+4:1/0/terrains_peering_bit/top_side = 0
+4:1/0/terrains_peering_bit/top_right_corner = 0
+5:1/0 = 0
+5:1/0/terrain_set = 0
+5:1/0/terrain = 0
+5:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8.5, -8, 8.5, -8, 8.5, 8, -8.5, 8)
+5:1/0/terrains_peering_bit/right_side = 0
+5:1/0/terrains_peering_bit/bottom_right_corner = 0
+5:1/0/terrains_peering_bit/bottom_side = 0
+5:1/0/terrains_peering_bit/left_side = 0
+5:1/0/terrains_peering_bit/top_left_corner = 0
+5:1/0/terrains_peering_bit/top_side = 0
+5:1/0/terrains_peering_bit/top_right_corner = 0
+6:1/0 = 0
+6:1/0/terrain_set = 0
+6:1/0/terrain = 0
+6:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8.5, -8, 8.5, -8, 8.5, 8, -8.5, 8)
+6:1/0/terrains_peering_bit/right_side = 0
+6:1/0/terrains_peering_bit/top_side = 0
+7:1/0 = 0
+7:1/0/terrain_set = 0
+7:1/0/terrain = 0
+7:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8.5, -8, 8.5, -8, 8.5, 8, -8.5, 8)
+7:1/0/terrains_peering_bit/right_side = 0
+7:1/0/terrains_peering_bit/bottom_side = 0
+7:1/0/terrains_peering_bit/bottom_left_corner = 0
+7:1/0/terrains_peering_bit/left_side = 0
+7:1/0/terrains_peering_bit/top_left_corner = 0
+7:1/0/terrains_peering_bit/top_side = 0
+0:2/0 = 0
+0:2/0/terrain_set = 0
+0:2/0/terrain = 0
+0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8.5, -8, 8.5, -8, 8.5, 8, -8.5, 8)
+0:2/0/terrains_peering_bit/right_side = 0
+0:2/0/terrains_peering_bit/bottom_right_corner = 0
+0:2/0/terrains_peering_bit/bottom_side = 0
+0:2/0/terrains_peering_bit/top_side = 0
+0:2/0/terrains_peering_bit/top_right_corner = 0
+1:2/0 = 0
+1:2/0/terrain_set = 0
+1:2/0/terrain = 0
+1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8.5, -8, 8.5, -8, 8.5, 8, -8.5, 8)
+1:2/0/terrains_peering_bit/right_side = 0
+1:2/0/terrains_peering_bit/bottom_right_corner = 0
+1:2/0/terrains_peering_bit/bottom_side = 0
+1:2/0/terrains_peering_bit/bottom_left_corner = 0
+1:2/0/terrains_peering_bit/left_side = 0
+1:2/0/terrains_peering_bit/top_left_corner = 0
+1:2/0/terrains_peering_bit/top_side = 0
+1:2/0/terrains_peering_bit/top_right_corner = 0
+2:2/0 = 0
+2:2/0/terrain_set = 0
+2:2/0/terrain = 0
+2:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8.5, -8, 8.5, -8, 8.5, 8, -8.5, 8)
+2:2/0/terrains_peering_bit/bottom_side = 0
+2:2/0/terrains_peering_bit/bottom_left_corner = 0
+2:2/0/terrains_peering_bit/left_side = 0
+2:2/0/terrains_peering_bit/top_left_corner = 0
+2:2/0/terrains_peering_bit/top_side = 0
+3:2/0 = 0
+3:2/0/terrain_set = 0
+3:2/0/terrain = 0
+3:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8.5, -8, 8.5, -8, 8.5, 8, -8.5, 8)
+3:2/0/terrains_peering_bit/bottom_side = 0
+3:2/0/terrains_peering_bit/top_side = 0
+4:2/0 = 0
+4:2/0/terrain_set = 0
+4:2/0/terrain = 0
+4:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8.5, -8, 8.5, -8, 8.5, 8, -8.5, 8)
+4:2/0/terrains_peering_bit/right_side = 0
+4:2/0/terrains_peering_bit/bottom_right_corner = 0
+4:2/0/terrains_peering_bit/bottom_side = 0
+4:2/0/terrains_peering_bit/bottom_left_corner = 0
+4:2/0/terrains_peering_bit/left_side = 0
+4:2/0/terrains_peering_bit/top_left_corner = 0
+4:2/0/terrains_peering_bit/top_side = 0
+5:2/0 = 0
+5:2/0/terrain_set = 0
+5:2/0/terrain = 0
+5:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8.5, -8, 8.5, -8, 8.5, 8, -8.5, 8)
+5:2/0/terrains_peering_bit/right_side = 0
+5:2/0/terrains_peering_bit/bottom_right_corner = 0
+5:2/0/terrains_peering_bit/bottom_side = 0
+5:2/0/terrains_peering_bit/bottom_left_corner = 0
+5:2/0/terrains_peering_bit/left_side = 0
+5:2/0/terrains_peering_bit/top_side = 0
+5:2/0/terrains_peering_bit/top_right_corner = 0
+6:2/0 = 0
+6:2/0/terrain_set = 0
+6:2/0/terrain = 0
+6:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8.5, -8, 8.5, -8, 8.5, 8, -8.5, 8)
+6:2/0/terrains_peering_bit/bottom_side = 0
+6:2/0/terrains_peering_bit/left_side = 0
+7:2/0 = 0
+7:2/0/terrain_set = 0
+7:2/0/terrain = 0
+7:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8.5, -8, 8.5, -8, 8.5, 8, -8.5, 8)
+7:2/0/terrains_peering_bit/right_side = 0
+7:2/0/terrains_peering_bit/bottom_side = 0
+7:2/0/terrains_peering_bit/left_side = 0
+7:2/0/terrains_peering_bit/top_left_corner = 0
+7:2/0/terrains_peering_bit/top_side = 0
+7:2/0/terrains_peering_bit/top_right_corner = 0
+0:3/0 = 0
+0:3/0/terrain_set = 0
+0:3/0/terrain = 0
+0:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8.5, -8, 8.5, -8, 8.5, 8, -8.5, 8)
+0:3/0/terrains_peering_bit/right_side = 0
+0:3/0/terrains_peering_bit/top_side = 0
+0:3/0/terrains_peering_bit/top_right_corner = 0
+1:3/0 = 0
+1:3/0/terrain_set = 0
+1:3/0/terrain = 0
+1:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8.5, -8, 8.5, -8, 8.5, 8, -8.5, 8)
+1:3/0/terrains_peering_bit/right_side = 0
+1:3/0/terrains_peering_bit/left_side = 0
+1:3/0/terrains_peering_bit/top_left_corner = 0
+1:3/0/terrains_peering_bit/top_side = 0
+1:3/0/terrains_peering_bit/top_right_corner = 0
+2:3/0 = 0
+2:3/0/terrain_set = 0
+2:3/0/terrain = 0
+2:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8.5, -8, 8.5, -8, 8.5, 8, -8.5, 8)
+2:3/0/terrains_peering_bit/left_side = 0
+2:3/0/terrains_peering_bit/top_left_corner = 0
+2:3/0/terrains_peering_bit/top_side = 0
+3:3/0 = 0
+3:3/0/terrain_set = 0
+3:3/0/terrain = 0
+3:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8.5, -8, 8.5, -8, 8.5, 8, -8.5, 8)
+3:3/0/terrains_peering_bit/top_side = 0
+4:3/0 = 0
+4:3/0/terrain_set = 0
+4:3/0/terrain = 0
+4:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8.5, -8, 8.5, -8, 8.5, 8, -8.5, 8)
+4:3/0/terrains_peering_bit/right_side = 0
+4:3/0/terrains_peering_bit/bottom_side = 0
+4:3/0/terrains_peering_bit/bottom_left_corner = 0
+4:3/0/terrains_peering_bit/left_side = 0
+4:3/0/terrains_peering_bit/top_side = 0
+4:3/0/terrains_peering_bit/top_right_corner = 0
+5:3/0 = 0
+5:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8.5, -8, 8.5, -8, 8.5, 8, -8.5, 8)
+6:3/0 = 0
+6:3/0/terrain_set = 0
+6:3/0/terrain = 0
+6:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8.5, -8, 8.5, -8, 8.5, 8, -8.5, 8)
+6:3/0/terrains_peering_bit/right_side = 0
+6:3/0/terrains_peering_bit/bottom_right_corner = 0
+6:3/0/terrains_peering_bit/bottom_side = 0
+6:3/0/terrains_peering_bit/left_side = 0
+6:3/0/terrains_peering_bit/top_side = 0
+6:3/0/terrains_peering_bit/top_right_corner = 0
+7:3/0 = 0
+7:3/0/terrain_set = 0
+7:3/0/terrain = 0
+7:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8.5, -8, 8.5, -8, 8.5, 8, -8.5, 8)
+7:3/0/terrains_peering_bit/right_side = 0
+7:3/0/terrains_peering_bit/left_side = 0
+7:3/0/terrains_peering_bit/top_left_corner = 0
+7:3/0/terrains_peering_bit/top_side = 0
+7:3/0/terrains_peering_bit/top_right_corner = 0
+0:4/0 = 0
+0:4/0/terrain_set = 0
+0:4/0/terrain = 0
+0:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8.5, -8, 8.5, -8, 8.5, 8, -8.5, 8)
+0:4/0/terrains_peering_bit/right_side = 0
+1:4/0 = 0
+1:4/0/terrain_set = 0
+1:4/0/terrain = 0
+1:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8.5, -8, 8.5, -8, 8.5, 8, -8.5, 8)
+1:4/0/terrains_peering_bit/right_side = 0
+1:4/0/terrains_peering_bit/left_side = 0
+2:4/0 = 0
+2:4/0/terrain_set = 0
+2:4/0/terrain = 0
+2:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8.5, -8, 8.5, -8, 8.5, 8, -8.5, 8)
+2:4/0/terrains_peering_bit/left_side = 0
+3:4/0 = 0
+3:4/0/terrain_set = 0
+3:4/0/terrain = 0
+3:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8.5, -8, 8.5, -8, 8.5, 8, -8.5, 8)
+4:4/0 = 0
+4:4/0/terrain_set = 0
+4:4/0/terrain = 0
+4:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8.5, -8, 8.5, -8, 8.5, 8, -8.5, 8)
+4:4/0/terrains_peering_bit/right_side = 0
+4:4/0/terrains_peering_bit/bottom_right_corner = 0
+4:4/0/terrains_peering_bit/bottom_side = 0
+4:4/0/terrains_peering_bit/top_side = 0
+4:4/0/terrains_peering_bit/top_right_corner = 0
+5:4/0 = 0
+5:4/0/terrain_set = 0
+5:4/0/terrain = 0
+5:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8.5, -8, 8.5, -8, 8.5, 8, -8.5, 8)
+5:4/0/terrains_peering_bit/right_side = 0
+5:4/0/terrains_peering_bit/bottom_right_corner = 0
+5:4/0/terrains_peering_bit/bottom_side = 0
+5:4/0/terrains_peering_bit/bottom_left_corner = 0
+5:4/0/terrains_peering_bit/left_side = 0
+6:4/0 = 0
+6:4/0/terrain_set = 0
+6:4/0/terrain = 0
+6:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+6:4/0/terrains_peering_bit/right_side = 0
+6:4/0/terrains_peering_bit/bottom_right_corner = 0
+6:4/0/terrains_peering_bit/bottom_side = 0
+6:4/0/terrains_peering_bit/bottom_left_corner = 0
+6:4/0/terrains_peering_bit/left_side = 0
+6:4/0/terrains_peering_bit/top_side = 0
+7:4/0 = 0
+7:4/0/terrain_set = 0
+7:4/0/terrain = 0
+7:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8.5, -8, 8.5, -8, 8.5, 8, -8.5, 8)
+7:4/0/terrains_peering_bit/right_side = 0
+7:4/0/terrains_peering_bit/bottom_right_corner = 0
+7:4/0/terrains_peering_bit/bottom_side = 0
+7:4/0/terrains_peering_bit/bottom_left_corner = 0
+7:4/0/terrains_peering_bit/left_side = 0
+
+[sub_resource type="TileSet" id="TileSet_a1n5f"]
+tile_size = Vector2i(17, 16)
+physics_layer_0/collision_layer = 1
+terrain_set_0/mode = 0
+terrain_set_0/terrain_0/name = "Terrain 0"
+terrain_set_0/terrain_0/color = Color(0.5, 0.34375, 0.25, 1)
+sources/2 = SubResource("TileSetAtlasSource_ppyta")
+
+[node name="Level" type="Node2D" unique_id=270361057]
+texture_filter = 1
+
+[node name="CharacterBody2D" parent="." unique_id=296329757 instance=ExtResource("1_6pcyv")]
+texture_filter = 1
+position = Vector2(0, 39)
+
+[node name="KillZone" parent="." unique_id=397063350 instance=ExtResource("2_ffovj")]
+position = Vector2(21, 113)
+
+[node name="Node" type="Node2D" parent="." unique_id=2126654056]
+
+[node name="InfJumpInd" parent="." unique_id=1742858740 instance=ExtResource("3_a4dsd")]
+
+[node name="GravInd" parent="." unique_id=1604754614 instance=ExtResource("4_hne11")]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=33864394]
+tile_map_data = PackedByteArray("AAD9/wMAAgAAAAEAAAD+/wMAAgABAAEAAAD//wMAAgABAAEAAAAAAAMAAgABAAEAAAABAAMAAgABAAEAAAACAAMAAgABAAEAAAADAAMAAgACAAEAAAD+/wQAAgABAAIAAAD+/wUAAgABAAIAAAD+/wYAAgABAAIAAAD+/wcAAgABAAIAAAD//wQAAgABAAIAAAD//wUAAgABAAIAAAD//wYAAgABAAIAAAD//wcAAgABAAIAAAAAAAQAAgABAAIAAAAAAAUAAgABAAIAAAAAAAYAAgABAAIAAAAAAAcAAgABAAIAAAABAAQAAgABAAIAAAABAAUAAgABAAIAAAABAAYAAgABAAIAAAABAAcAAgABAAIAAAACAAQAAgABAAIAAAACAAUAAgABAAIAAAACAAYAAgABAAIAAAACAAcAAgABAAIAAAD9/wQAAgAAAAIAAAD9/wUAAgAAAAIAAAD9/wYAAgAAAAIAAAD9/wcAAgAAAAIAAAADAAQAAgACAAIAAAADAAUAAgACAAIAAAADAAYAAgACAAIAAAADAAcAAgACAAIAAAASAPj/AgAAAAEAAAASAPn/AgAAAAIAAAASAPr/AgAAAAIAAAASAPv/AgAAAAIAAAASAPz/AgAAAAIAAAASAP3/AgAAAAIAAAASAP7/AgAAAAIAAAASAP//AgAAAAIAAAASAAAAAgAAAAIAAAASAAEAAgAAAAIAAAASAAIAAgAAAAIAAAATAPj/AgABAAEAAAAUAPj/AgABAAEAAAAVAPj/AgABAAEAAAAWAPj/AgABAAEAAAAXAPj/AgABAAEAAAAYAPj/AgABAAEAAAAZAPj/AgABAAEAAAAaAPj/AgABAAEAAAAbAPj/AgACAAEAAAAbAPn/AgACAAIAAAAbAPr/AgACAAIAAAAbAPv/AgACAAIAAAAbAPz/AgACAAIAAAAbAP3/AgACAAIAAAAbAP7/AgACAAIAAAAbAP//AgACAAIAAAAbAAAAAgACAAIAAAAbAAEAAgACAAIAAAAbAAIAAgACAAIAAAAbAAMAAgACAAIAAAAbAAQAAgACAAIAAAAbAAUAAgACAAIAAAAbAAYAAgACAAIAAAASAAMAAgAAAAIAAAASAAQAAgAAAAIAAAASAAUAAgAAAAIAAAASAAYAAgAAAAIAAAATAPn/AgABAAIAAAATAPr/AgABAAIAAAATAPv/AgABAAIAAAATAPz/AgABAAIAAAATAP3/AgABAAIAAAATAP7/AgABAAIAAAATAP//AgABAAIAAAATAAAAAgABAAIAAAATAAEAAgABAAIAAAATAAIAAgABAAIAAAATAAMAAgABAAIAAAATAAQAAgABAAIAAAATAAUAAgABAAIAAAATAAYAAgABAAIAAAAUAAYAAgABAAIAAAAUAAUAAgABAAIAAAAUAAQAAgABAAIAAAAUAAMAAgABAAIAAAAUAAIAAgABAAIAAAAUAAEAAgABAAIAAAAUAAAAAgABAAIAAAAUAP//AgABAAIAAAAUAP7/AgABAAIAAAAUAP3/AgABAAIAAAAUAPz/AgABAAIAAAAUAPv/AgABAAIAAAAUAPr/AgABAAIAAAAUAPn/AgABAAIAAAAVAPn/AgABAAIAAAAVAPr/AgABAAIAAAAVAPv/AgABAAIAAAAVAPz/AgABAAIAAAAVAP3/AgABAAIAAAAVAP7/AgABAAIAAAAVAP//AgABAAIAAAAVAAAAAgABAAIAAAAVAAEAAgABAAIAAAAVAAIAAgABAAIAAAAVAAMAAgABAAIAAAAVAAQAAgABAAIAAAAVAAUAAgABAAIAAAAVAAYAAgABAAIAAAAWAAYAAgABAAIAAAAWAAUAAgABAAIAAAAWAAQAAgABAAIAAAAWAAMAAgABAAIAAAAWAAIAAgABAAIAAAAWAAEAAgABAAIAAAAWAAAAAgABAAIAAAAWAP//AgABAAIAAAAWAP7/AgABAAIAAAAWAP3/AgABAAIAAAAWAPz/AgABAAIAAAAWAPv/AgABAAIAAAAWAPr/AgABAAIAAAAWAPn/AgABAAIAAAAXAPn/AgABAAIAAAAXAPr/AgABAAIAAAAXAPv/AgABAAIAAAAXAPz/AgABAAIAAAAXAP3/AgABAAIAAAAXAP7/AgABAAIAAAAXAP//AgABAAIAAAAXAAAAAgABAAIAAAAXAAEAAgABAAIAAAAXAAIAAgABAAIAAAAXAAMAAgABAAIAAAAXAAQAAgABAAIAAAAXAAUAAgABAAIAAAAXAAYAAgABAAIAAAAYAAYAAgABAAIAAAAYAAUAAgABAAIAAAAYAAQAAgABAAIAAAAYAAMAAgABAAIAAAAYAAIAAgABAAIAAAAYAAEAAgABAAIAAAAYAAAAAgABAAIAAAAYAP//AgABAAIAAAAYAP7/AgABAAIAAAAYAP3/AgABAAIAAAAYAPz/AgABAAIAAAAYAPv/AgABAAIAAAAYAPr/AgABAAIAAAAYAPn/AgABAAIAAAAZAPn/AgABAAIAAAAZAPr/AgABAAIAAAAZAPv/AgABAAIAAAAZAPz/AgABAAIAAAAZAP3/AgABAAIAAAAZAP7/AgABAAIAAAAZAP//AgABAAIAAAAZAAAAAgABAAIAAAAZAAEAAgABAAIAAAAZAAIAAgABAAIAAAAZAAMAAgABAAIAAAAZAAQAAgABAAIAAAAZAAUAAgABAAIAAAAZAAYAAgABAAIAAAAaAAYAAgABAAIAAAAaAAUAAgABAAIAAAAaAAQAAgABAAIAAAAaAAMAAgABAAIAAAAaAAIAAgABAAIAAAAaAAEAAgABAAIAAAAaAAAAAgABAAIAAAAaAP//AgABAAIAAAAaAP7/AgABAAIAAAAaAP3/AgABAAIAAAAaAPz/AgABAAIAAAAaAPv/AgABAAIAAAAaAPr/AgABAAIAAAAaAPn/AgABAAIAAAAgAPj/AgAAAAEAAAAgAPn/AgAAAAIAAAAgAPr/AgAAAAIAAAAgAPv/AgAAAAIAAAAgAPz/AgAAAAIAAAAgAP3/AgAAAAIAAAAgAP7/AgAAAAIAAAAgAP//AgAAAAIAAAAgAAAAAgAAAAIAAAAgAAEAAgAAAAIAAAAhAPj/AgABAAEAAAAiAPj/AgABAAEAAAAjAPj/AgABAAEAAAAkAPj/AgABAAEAAAAlAPj/AgABAAEAAAAmAPj/AgACAAEAAAAmAPn/AgACAAIAAAAmAPr/AgACAAIAAAAmAPv/AgACAAIAAAAmAPz/AgACAAIAAAAmAP3/AgACAAIAAAAmAP7/AgACAAIAAAAmAP//AgACAAIAAAAmAAAAAgACAAIAAAAmAAEAAgACAAIAAAAhAPn/AgABAAIAAAAhAPr/AgABAAIAAAAhAPv/AgABAAIAAAAhAPz/AgABAAIAAAAhAP3/AgABAAIAAAAhAP7/AgABAAIAAAAhAP//AgABAAIAAAAhAAAAAgABAAIAAAAhAAEAAgABAAIAAAAiAAEAAgABAAIAAAAiAAAAAgABAAIAAAAiAP//AgABAAIAAAAiAP7/AgABAAIAAAAiAP3/AgABAAIAAAAiAPz/AgABAAIAAAAiAPv/AgABAAIAAAAiAPr/AgABAAIAAAAiAPn/AgABAAIAAAAjAPn/AgABAAIAAAAjAPr/AgABAAIAAAAjAPv/AgABAAIAAAAjAPz/AgABAAIAAAAjAP3/AgABAAIAAAAjAP7/AgABAAIAAAAjAP//AgABAAIAAAAjAAAAAgABAAIAAAAjAAEAAgABAAIAAAAkAAEAAgABAAIAAAAkAAAAAgABAAIAAAAkAP//AgABAAIAAAAkAP7/AgABAAIAAAAkAP3/AgABAAIAAAAkAPz/AgABAAIAAAAkAPv/AgABAAIAAAAkAPr/AgABAAIAAAAkAPn/AgABAAIAAAAlAPn/AgABAAIAAAAlAPr/AgABAAIAAAAlAPv/AgABAAIAAAAlAPz/AgABAAIAAAAlAP3/AgABAAIAAAAlAP7/AgABAAIAAAAlAP//AgABAAIAAAAlAAAAAgABAAIAAAAlAAEAAgABAAIAAAAqAPj/AgAAAAEAAAAqAPn/AgAAAAIAAAAqAPr/AgAAAAIAAAAqAPv/AgAAAAIAAAAqAPz/AgAAAAIAAAAqAP3/AgAAAAIAAAAqAP7/AgAAAAIAAAAqAP//AgAAAAIAAAAqAAAAAgAAAAIAAAAqAAEAAgAAAAIAAAArAPn/AgABAAIAAAAsAPn/AgABAAIAAAAtAPn/AgABAAIAAAAuAPn/AgABAAIAAAAvAPn/AgABAAIAAAAwAPn/AgABAAIAAAAwAPr/AgABAAIAAAAwAPv/AgABAAIAAAAwAPz/AgABAAIAAAAwAP3/AgABAAIAAAAwAP7/AgABAAIAAAAwAP//AgABAAIAAAAwAAAAAgABAAIAAAAwAAEAAgABAAIAAAAvAAEAAgABAAIAAAAuAAEAAgABAAIAAAAtAAEAAgABAAIAAAAsAAEAAgABAAIAAAArAAEAAgABAAIAAAArAAAAAgABAAIAAAArAP//AgABAAIAAAArAP7/AgABAAIAAAArAP3/AgABAAIAAAArAPz/AgABAAIAAAArAPv/AgABAAIAAAArAPr/AgABAAIAAAAsAPr/AgABAAIAAAAtAPr/AgABAAIAAAAuAPr/AgABAAIAAAAvAPr/AgABAAIAAAAvAPv/AgABAAIAAAAvAPz/AgABAAIAAAAvAP3/AgABAAIAAAAvAP7/AgABAAIAAAAvAP//AgABAAIAAAAvAAAAAgABAAIAAAAuAAAAAgABAAIAAAAtAAAAAgABAAIAAAAtAP//AgABAAIAAAAsAP//AgABAAIAAAAsAP7/AgABAAIAAAAsAP3/AgABAAIAAAAsAPz/AgABAAIAAAAsAPv/AgABAAIAAAAtAPv/AgABAAIAAAAuAPv/AgABAAIAAAAuAPz/AgABAAIAAAAuAP3/AgABAAIAAAAuAP7/AgABAAIAAAAuAP//AgABAAIAAAAsAAAAAgABAAIAAAAtAP7/AgABAAIAAAAtAP3/AgABAAIAAAAtAPz/AgABAAIAAAAxAPj/AgACAAEAAAArAPj/AgABAAEAAAAsAPj/AgABAAEAAAAtAPj/AgABAAEAAAAuAPj/AgABAAEAAAAvAPj/AgABAAEAAAAwAPj/AgABAAEAAAAxAPn/AgACAAIAAAAxAPr/AgACAAIAAAAxAPv/AgACAAIAAAAxAPz/AgACAAIAAAAxAP3/AgACAAIAAAAxAP7/AgACAAIAAAAxAP//AgACAAIAAAAxAAAAAgACAAIAAAAxAAEAAgACAAIAAAA8AP7/AgADAAQAAAA9AP7/AgADAAQAAAA+AP7/AgADAAQAAAA+APf/AgADAAQAAAA/APf/AgADAAQAAABAAPf/AgADAAQAAABCAPz/AgADAAQAAABDAPz/AgADAAQAAABEAPz/AgADAAQAAABFAPj/AgADAAQAAABGAPj/AgADAAQAAABHAPj/AgADAAQAAABHAP//AgADAAQAAABIAP//AgADAAQAAABJAP//AgADAAQAAAA7APT/AgADAAQAAAA7APX/AgADAAQAAAA7APb/AgADAAQAAAA7APf/AgADAAQAAAA6AP7/AgADAAQAAAA6AP//AgADAAQAAAA6AAAAAgADAAQAAAA6AAEAAgADAAQAAAA6AAIAAgADAAQAAABDAPH/AgADAAQAAABDAPL/AgADAAQAAABEAPP/AgADAAQAAABEAPT/AgADAAQAAABEAPX/AgADAAQAAABJAPT/AgADAAQAAABJAPX/AgADAAQAAABJAPb/AgADAAQAAABJAPf/AgADAAQAAABJAPj/AgADAAQAAABMAP7/AgADAAQAAABMAP//AgADAAQAAABMAAAAAgADAAQAAABMAAEAAgADAAQAAABMAAIAAgADAAQAAABDAAAAAgADAAQAAABDAAEAAgADAAQAAABCAAEAAgADAAQAAABCAAIAAgADAAQAAAA1APf/AgADAAQAAAA1APj/AgADAAQAAAA1APn/AgADAAQAAAA1APr/AgADAAQAAAA1APv/AgADAAQAAAA1APz/AgADAAQAAAA1AP3/AgADAAQAAAA1AP7/AgADAAQAAABNAPT/AgADAAQAAABNAPX/AgADAAQAAABOAPb/AgADAAQAAAA4AAAAAgADAAQAAAA4AAEAAgADAAQAAAA4AAIAAgADAAQAAABQAPf/AgADAAQAAABQAPj/AgADAAQAAABQAPn/AgADAAQAAABQAPr/AgADAAQAAABQAPv/AgADAAQAAABLAPj/AgADAAQAAABLAPn/AgADAAQAAABLAPr/AgADAAQAAABLAPv/AgADAAQAAABLAPz/AgADAAQAAABLAP3/AgADAAQAAABLAP7/AgADAAQAAABLAP//AgADAAQAAAA/AP//AgADAAQAAAA/AAAAAgADAAQAAABAAAAAAgADAAQAAABBAAEAAgADAAQAAABBAPX/AgADAAQAAABBAPb/AgADAAQAAABBAPf/AgADAAQAAABBAPj/AgADAAQAAABBAPn/AgADAAQAAABhAMf/AgAAAAEAAABiAMf/AgABAAEAAABjAMf/AgABAAEAAABkAMf/AgABAAEAAABlAMf/AgABAAEAAABmAMf/AgABAAEAAABnAMf/AgABAAEAAABhAMj/AgAAAAMAAABiAMj/AgABAAMAAABjAMj/AgABAAMAAABkAMj/AgABAAMAAABlAMj/AgABAAMAAABmAMj/AgABAAMAAABnAMj/AgABAAMAAABoAMf/AgABAAEAAABpAMf/AgABAAEAAABqAMf/AgABAAEAAABrAMf/AgABAAEAAABsAMf/AgABAAEAAABtAMf/AgABAAEAAABuAMf/AgABAAEAAABvAMf/AgABAAEAAABwAMf/AgABAAEAAABxAMf/AgABAAEAAABoAMj/AgABAAMAAABpAMj/AgABAAMAAABqAMj/AgABAAMAAABrAMj/AgABAAMAAABsAMj/AgABAAMAAABtAMj/AgABAAMAAABuAMj/AgABAAMAAABvAMj/AgABAAMAAABwAMj/AgABAAMAAABxAMj/AgABAAMAAAByAMf/AgACAAEAAAByAMj/AgACAAMAAAA=")
+tile_set = SubResource("TileSet_a1n5f")
+
+[node name="BouncePad" parent="." unique_id=1701186719 instance=ExtResource("6_t20ar")]
+position = Vector2(112, 3)
+
+[node name="BouncePad3" parent="." unique_id=1080378709 instance=ExtResource("6_t20ar")]
+position = Vector2(605, -171)
+
+[node name="BouncePad2" parent="." unique_id=555141970 instance=ExtResource("6_t20ar")]
+position = Vector2(230, -69)
+
+[node name="Spike" parent="." unique_id=1538832471 instance=ExtResource("7_xslm7")]
+position = Vector2(551, -128)
+
+[node name="Spike2" parent="." unique_id=367181182 instance=ExtResource("7_xslm7")]
+position = Vector2(562, -128)
+
+[node name="Spike3" parent="." unique_id=441609401 instance=ExtResource("7_xslm7")]
+position = Vector2(573, -128)
+
+[node name="Spike4" parent="." unique_id=641544903 instance=ExtResource("7_xslm7")]
+position = Vector2(584, -128)
+
+[node name="Spike5" parent="." unique_id=579922592 instance=ExtResource("7_xslm7")]
+position = Vector2(595, -128)
+
+[node name="Spike6" parent="." unique_id=2033568475 instance=ExtResource("7_xslm7")]
+position = Vector2(606, -128)
+
+[node name="Spike7" parent="." unique_id=1574340579 instance=ExtResource("7_xslm7")]
+position = Vector2(616, -128)
+
+[node name="Spike8" parent="." unique_id=196271384 instance=ExtResource("7_xslm7")]
+position = Vector2(627, -128)
+
+[node name="Spike9" parent="." unique_id=2001004023 instance=ExtResource("7_xslm7")]
+position = Vector2(638, -128)
+
+[node name="Spike10" parent="." unique_id=1412990875 instance=ExtResource("7_xslm7")]
+position = Vector2(649, -128)
+
+[node name="Spike11" parent="." unique_id=1533080210 instance=ExtResource("7_xslm7")]
+position = Vector2(657, -128)
+
+[node name="Spike12" parent="." unique_id=972704509 instance=ExtResource("7_xslm7")]
+position = Vector2(885, 92)
+
+[node name="Spike13" parent="." unique_id=1791499609 instance=ExtResource("7_xslm7")]
+position = Vector2(896, 92)
+
+[node name="Spike14" parent="." unique_id=316343956 instance=ExtResource("7_xslm7")]
+position = Vector2(907, 92)
+
+[node name="Spike15" parent="." unique_id=971542975 instance=ExtResource("7_xslm7")]
+position = Vector2(918, 92)
+
+[node name="Spike16" parent="." unique_id=1352536395 instance=ExtResource("7_xslm7")]
+position = Vector2(929, 92)
+
+[node name="Spike17" parent="." unique_id=1788475280 instance=ExtResource("7_xslm7")]
+position = Vector2(940, 92)
+
+[node name="Spike18" parent="." unique_id=852413074 instance=ExtResource("7_xslm7")]
+position = Vector2(950, 92)
+
+[node name="Spike19" parent="." unique_id=659100251 instance=ExtResource("7_xslm7")]
+position = Vector2(961, 92)
+
+[node name="Spike20" parent="." unique_id=1578653822 instance=ExtResource("7_xslm7")]
+position = Vector2(972, 92)
+
+[node name="Spike21" parent="." unique_id=1853028062 instance=ExtResource("7_xslm7")]
+position = Vector2(983, 92)
+
+[node name="Spike22" parent="." unique_id=437680672 instance=ExtResource("7_xslm7")]
+position = Vector2(991, 92)
+
+[node name="Spike23" parent="." unique_id=741043355 instance=ExtResource("7_xslm7")]
+position = Vector2(1001, 91)
+
+[node name="Spike24" parent="." unique_id=509672434 instance=ExtResource("7_xslm7")]
+position = Vector2(1012, 91)
+
+[node name="Spike25" parent="." unique_id=298305586 instance=ExtResource("7_xslm7")]
+position = Vector2(1023, 91)
+
+[node name="Spike26" parent="." unique_id=720349308 instance=ExtResource("7_xslm7")]
+position = Vector2(1034, 91)
+
+[node name="Spike27" parent="." unique_id=1560104694 instance=ExtResource("7_xslm7")]
+position = Vector2(1045, 91)
+
+[node name="Spike28" parent="." unique_id=848974669 instance=ExtResource("7_xslm7")]
+position = Vector2(1056, 91)
+
+[node name="Spike29" parent="." unique_id=1822424489 instance=ExtResource("7_xslm7")]
+position = Vector2(1066, 91)
+
+[node name="Spike30" parent="." unique_id=1291419170 instance=ExtResource("7_xslm7")]
+position = Vector2(1077, 91)
+
+[node name="Spike31" parent="." unique_id=1562712624 instance=ExtResource("7_xslm7")]
+position = Vector2(1088, 91)
+
+[node name="Spike32" parent="." unique_id=1480572041 instance=ExtResource("7_xslm7")]
+position = Vector2(1099, 91)
+
+[node name="Spike33" parent="." unique_id=180859377 instance=ExtResource("7_xslm7")]
+position = Vector2(1107, 91)
+
+[node name="Spike34" parent="." unique_id=1354166204 instance=ExtResource("7_xslm7")]
+position = Vector2(1118, 91)
+
+[node name="Spike35" parent="." unique_id=1433485861 instance=ExtResource("7_xslm7")]
+position = Vector2(1129, 91)
+
+[node name="Spike36" parent="." unique_id=482177048 instance=ExtResource("7_xslm7")]
+position = Vector2(1140, 91)
+
+[node name="Spike37" parent="." unique_id=337303887 instance=ExtResource("7_xslm7")]
+position = Vector2(1151, 91)
+
+[node name="Spike38" parent="." unique_id=1314083541 instance=ExtResource("7_xslm7")]
+position = Vector2(1162, 91)
+
+[node name="Spike39" parent="." unique_id=202061687 instance=ExtResource("7_xslm7")]
+position = Vector2(1173, 91)
+
+[node name="Spike40" parent="." unique_id=1797961448 instance=ExtResource("7_xslm7")]
+position = Vector2(1183, 91)
+
+[node name="Spike41" parent="." unique_id=981745870 instance=ExtResource("7_xslm7")]
+position = Vector2(1194, 91)
+
+[node name="Spike42" parent="." unique_id=904299189 instance=ExtResource("7_xslm7")]
+position = Vector2(1205, 91)
+
+[node name="Spike43" parent="." unique_id=608421125 instance=ExtResource("7_xslm7")]
+position = Vector2(1216, 91)
+
+[node name="Spike44" parent="." unique_id=867239008 instance=ExtResource("7_xslm7")]
+position = Vector2(1224, 91)
+
+[node name="Spike45" parent="." unique_id=1220790027 instance=ExtResource("7_xslm7")]
+position = Vector2(1234, 90)
+
+[node name="Spike46" parent="." unique_id=819294415 instance=ExtResource("7_xslm7")]
+position = Vector2(1245, 90)
+
+[node name="Spike47" parent="." unique_id=472051537 instance=ExtResource("7_xslm7")]
+position = Vector2(1256, 90)
+
+[node name="Spike48" parent="." unique_id=1189996325 instance=ExtResource("7_xslm7")]
+position = Vector2(1267, 90)
+
+[node name="Spike49" parent="." unique_id=2037230687 instance=ExtResource("7_xslm7")]
+position = Vector2(1278, 90)
+
+[node name="Spike50" parent="." unique_id=1146524096 instance=ExtResource("7_xslm7")]
+position = Vector2(1289, 90)
+
+[node name="Spike51" parent="." unique_id=1892486346 instance=ExtResource("7_xslm7")]
+position = Vector2(1299, 90)
+
+[node name="Spike52" parent="." unique_id=281816215 instance=ExtResource("7_xslm7")]
+position = Vector2(1310, 90)
+
+[node name="Spike53" parent="." unique_id=1453726019 instance=ExtResource("7_xslm7")]
+position = Vector2(1321, 90)
+
+[node name="Spike54" parent="." unique_id=1346864189 instance=ExtResource("7_xslm7")]
+position = Vector2(1332, 90)
+
+[node name="Spike55" parent="." unique_id=442420053 instance=ExtResource("7_xslm7")]
+position = Vector2(1340, 90)
+
+[node name="Spike56" parent="." unique_id=1504046984 instance=ExtResource("7_xslm7")]
+position = Vector2(890, -245)
+rotation = 3.1415927
+
+[node name="Spike57" parent="." unique_id=1870048964 instance=ExtResource("7_xslm7")]
+position = Vector2(901, -245)
+rotation = 3.1415927
+
+[node name="Spike58" parent="." unique_id=1575077712 instance=ExtResource("7_xslm7")]
+position = Vector2(912, -245)
+rotation = 3.1415927
+
+[node name="Spike59" parent="." unique_id=1686699483 instance=ExtResource("7_xslm7")]
+position = Vector2(923, -245)
+rotation = 3.1415927
+
+[node name="Spike60" parent="." unique_id=90573316 instance=ExtResource("7_xslm7")]
+position = Vector2(934, -245)
+rotation = 3.1415927
+
+[node name="Spike61" parent="." unique_id=602859688 instance=ExtResource("7_xslm7")]
+position = Vector2(945, -245)
+rotation = 3.1415927
+
+[node name="Spike62" parent="." unique_id=601785897 instance=ExtResource("7_xslm7")]
+position = Vector2(955, -245)
+rotation = 3.1415927
+
+[node name="Spike63" parent="." unique_id=1783156754 instance=ExtResource("7_xslm7")]
+position = Vector2(966, -245)
+rotation = 3.1415927
+
+[node name="Spike64" parent="." unique_id=321091577 instance=ExtResource("7_xslm7")]
+position = Vector2(977, -245)
+rotation = 3.1415927
+
+[node name="Spike65" parent="." unique_id=747056869 instance=ExtResource("7_xslm7")]
+position = Vector2(988, -245)
+rotation = 3.1415927
+
+[node name="Spike66" parent="." unique_id=1131450408 instance=ExtResource("7_xslm7")]
+position = Vector2(996, -245)
+rotation = 3.1415927
+
+[node name="Spike67" parent="." unique_id=2062135427 instance=ExtResource("7_xslm7")]
+position = Vector2(1006, -246)
+rotation = 3.1415927
+
+[node name="Spike68" parent="." unique_id=1986177384 instance=ExtResource("7_xslm7")]
+position = Vector2(1017, -246)
+rotation = 3.1415927
+
+[node name="Spike69" parent="." unique_id=793962009 instance=ExtResource("7_xslm7")]
+position = Vector2(1028, -246)
+rotation = 3.1415927
+
+[node name="Spike70" parent="." unique_id=921613501 instance=ExtResource("7_xslm7")]
+position = Vector2(1039, -246)
+rotation = 3.1415927
+
+[node name="Spike71" parent="." unique_id=153669793 instance=ExtResource("7_xslm7")]
+position = Vector2(1050, -246)
+rotation = 3.1415927
+
+[node name="Spike72" parent="." unique_id=507565543 instance=ExtResource("7_xslm7")]
+position = Vector2(1061, -246)
+rotation = 3.1415927
+
+[node name="Spike73" parent="." unique_id=747707490 instance=ExtResource("7_xslm7")]
+position = Vector2(1071, -246)
+rotation = 3.1415927
+
+[node name="Spike74" parent="." unique_id=1193704101 instance=ExtResource("7_xslm7")]
+position = Vector2(1082, -246)
+rotation = 3.1415927
+
+[node name="Spike75" parent="." unique_id=1960116689 instance=ExtResource("7_xslm7")]
+position = Vector2(1093, -246)
+rotation = 3.1415927
+
+[node name="Spike76" parent="." unique_id=2029131394 instance=ExtResource("7_xslm7")]
+position = Vector2(1104, -246)
+rotation = 3.1415927
+
+[node name="Spike77" parent="." unique_id=1919194087 instance=ExtResource("7_xslm7")]
+position = Vector2(1112, -246)
+rotation = 3.1415927
+
+[node name="Spike78" parent="." unique_id=1166100473 instance=ExtResource("7_xslm7")]
+position = Vector2(1123, -246)
+rotation = 3.1415927
+
+[node name="Spike79" parent="." unique_id=107798753 instance=ExtResource("7_xslm7")]
+position = Vector2(1134, -246)
+rotation = 3.1415927
+
+[node name="Spike80" parent="." unique_id=1671841140 instance=ExtResource("7_xslm7")]
+position = Vector2(1145, -246)
+rotation = 3.1415927
+
+[node name="Spike81" parent="." unique_id=1049569487 instance=ExtResource("7_xslm7")]
+position = Vector2(1156, -246)
+rotation = 3.1415927
+
+[node name="Spike82" parent="." unique_id=651092850 instance=ExtResource("7_xslm7")]
+position = Vector2(1167, -246)
+rotation = 3.1415927
+
+[node name="Spike83" parent="." unique_id=1643478362 instance=ExtResource("7_xslm7")]
+position = Vector2(1178, -246)
+rotation = 3.1415927
+
+[node name="Spike84" parent="." unique_id=2133022707 instance=ExtResource("7_xslm7")]
+position = Vector2(1188, -246)
+rotation = 3.1415927
+
+[node name="Spike85" parent="." unique_id=626237576 instance=ExtResource("7_xslm7")]
+position = Vector2(1199, -246)
+rotation = 3.1415927
+
+[node name="Spike86" parent="." unique_id=1938270254 instance=ExtResource("7_xslm7")]
+position = Vector2(1210, -246)
+rotation = 3.1415927
+
+[node name="Spike87" parent="." unique_id=799527365 instance=ExtResource("7_xslm7")]
+position = Vector2(1221, -246)
+rotation = 3.1415927
+
+[node name="Spike88" parent="." unique_id=1296543204 instance=ExtResource("7_xslm7")]
+position = Vector2(1229, -246)
+rotation = 3.1415927
+
+[node name="Spike89" parent="." unique_id=10131187 instance=ExtResource("7_xslm7")]
+position = Vector2(1239, -247)
+rotation = 3.1415927
+
+[node name="Spike90" parent="." unique_id=1766179973 instance=ExtResource("7_xslm7")]
+position = Vector2(1250, -247)
+rotation = 3.1415927
+
+[node name="Spike91" parent="." unique_id=1077959655 instance=ExtResource("7_xslm7")]
+position = Vector2(1261, -247)
+rotation = 3.1415927
+
+[node name="Spike92" parent="." unique_id=2038748966 instance=ExtResource("7_xslm7")]
+position = Vector2(1272, -247)
+rotation = 3.1415927
+
+[node name="Spike93" parent="." unique_id=7302965 instance=ExtResource("7_xslm7")]
+position = Vector2(1283, -247)
+rotation = 3.1415927
+
+[node name="Spike94" parent="." unique_id=1547593150 instance=ExtResource("7_xslm7")]
+position = Vector2(1294, -247)
+rotation = 3.1415927
+
+[node name="Spike95" parent="." unique_id=2065510667 instance=ExtResource("7_xslm7")]
+position = Vector2(1304, -247)
+rotation = 3.1415927
+
+[node name="Spike96" parent="." unique_id=295141906 instance=ExtResource("7_xslm7")]
+position = Vector2(1315, -247)
+rotation = 3.1415927
+
+[node name="Spike97" parent="." unique_id=389021842 instance=ExtResource("7_xslm7")]
+position = Vector2(1326, -247)
+rotation = 3.1415927
+
+[node name="Spike98" parent="." unique_id=1282414787 instance=ExtResource("7_xslm7")]
+position = Vector2(1337, -247)
+rotation = 3.1415927
+
+[node name="Spike99" parent="." unique_id=1637128972 instance=ExtResource("7_xslm7")]
+position = Vector2(1345, -247)
+rotation = 3.1415927
+
+[node name="infinite jump" parent="." unique_id=379786990 instance=ExtResource("8_hne11")]
+position = Vector2(1128, 21)
+scale = Vector2(25, 25)
+
+[node name="custom gravity" parent="." unique_id=714148343 instance=ExtResource("9_24hxy")]
+position = Vector2(1514, -429.00003)
+scale = Vector2(12.4829235, 51.37662)
+collision_mask = 33
+gravity_dir = Vector2(0, -1)
+
+[node name="Checkpoint" parent="." unique_id=1982535773 instance=ExtResource("10_t20ar")]
+position = Vector2(393, -128)
+
+[node name="end" parent="." unique_id=316202942 instance=ExtResource("11_24hxy")]
+position = Vector2(1942, -928)
+has_next_level = false
+
+[node name="Canvas" parent="." unique_id=1495980565 instance=ExtResource("12_t20ar")]
+
+[node name="custom gravity2" parent="." unique_id=453481219 instance=ExtResource("9_24hxy")]
+modulate = Color(1, 0.7254902, 1, 1)
+position = Vector2(1735, -1256)
+scale = Vector2(-30.900421, -26.37089)
+gravity_force = 3000.0

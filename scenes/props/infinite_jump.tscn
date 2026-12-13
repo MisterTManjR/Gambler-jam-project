@@ -9,10 +9,11 @@ size = Vector2(21.3, 21.3)
 collision_layer = 16
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=120712368]
+modulate = Color(0.02745098, 1, 1, 1)
 shape = SubResource("RectangleShape2D_q034m")
 
 [node name="Sprite2D" type="Sprite2D" parent="CollisionShape2D" unique_id=900348548]
-modulate = Color(0.9999915, 0.41993895, 0.40341184, 0.5058824)
+modulate = Color(0.84705883, 0, 0.14901961, 1)
 z_index = -2
 scale = Vector2(10.645, 10.645)
 texture = ExtResource("1_y2jvf")

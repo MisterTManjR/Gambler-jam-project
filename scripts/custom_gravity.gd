@@ -13,3 +13,14 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
+func _on_body_entered(body: Node2D) -> void:
+	if body.is_in_group("player"):
+		body.in_gravity_zone = true
+		body.upward_force = 0
+		
+
+
+
+func _on_body_exited(body: Node2D) -> void:
+	if body.is_in_group("player"):
+		body.in_gravity_zone = false

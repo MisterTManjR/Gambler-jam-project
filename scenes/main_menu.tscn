@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://c6k5nnpbypshi"]
 
-[ext_resource type="Texture2D" uid="uid://dyplp64fw6eoc" path="res://art/icon.svg" id="1_l6cm7"]
 [ext_resource type="FontFile" uid="uid://cd4msbwbtjqh3" path="res://art/Pixellari.ttf" id="2_bqqt6"]
 [ext_resource type="Theme" uid="uid://cunfy03x6vxk" path="res://art/theme.tres" id="3_wu84c"]
 [ext_resource type="PackedScene" uid="uid://bjde47hkkudxj" path="res://scenes/credits.tscn" id="4_wu84c"]
@@ -122,16 +121,16 @@ mouse_filter = 2
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="TextureRect" type="TextureRect" parent="MenuContainer/MenuButtonsMargin" unique_id=2072557137]
+[node name="TextureRect" type="Panel" parent="MenuContainer/MenuButtonsMargin" unique_id=249505095]
 layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 6
+size_flags_vertical = 3
 offset_transform_enabled = true
 offset_transform_scale = Vector2(3, 4)
 mouse_filter = 2
 mouse_behavior_recursive = 1
-texture = ExtResource("1_l6cm7")
-stretch_mode = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="MenuContainer/MenuButtonsMargin" unique_id=1969693457]
+layout_mode = 2
 
 [node name="MenuButtonsContainer" type="Control" parent="MenuContainer/MenuButtonsMargin" unique_id=580041505]
 layout_mode = 2
@@ -179,6 +178,7 @@ theme = ExtResource("3_wu84c")
 text = "Play"
 
 [node name="Options" type="Button" parent="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer/MenuButtonsBoxContainer2" unique_id=1992053077]
+visible = false
 layout_mode = 2
 offset_transform_enabled = true
 offset_transform_scale = Vector2(2, 2)

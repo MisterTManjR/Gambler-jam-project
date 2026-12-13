@@ -8,11 +8,12 @@ func _ready() -> void:
 	
 	var expansions = DirAccess.get_files_at("user://expansion")
 	for mod in expansions:
-		print("user://expansion/"+str(mod))
+		#print("user://expansion/"+str(mod))
+		print(ProjectSettings.load_resource_pack(("user://expansion/"+mod)))
 		#ProjectSettings.load_resource_pack(OS.get_executable_path().get_base_dir().path_join("user://expansion/"+str(mod)))
-	print(435)
-	print(ProjectSettings.load_resource_pack(("user://expansion/f.pck")))
-	print(35)
+	
+	
+	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass

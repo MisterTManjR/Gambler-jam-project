@@ -1,19 +1,18 @@
-[gd_scene format=4 uid="uid://da87d7o8m58ho"]
+[gd_scene format=4 uid="uid://b07elygkllvhw"]
 
-[ext_resource type="Texture2D" uid="uid://dhlpadtf0hrnw" path="res://art/tile map exterior 3.png" id="1_6sqmo"]
-[ext_resource type="PackedScene" uid="uid://qbky1xtmntd5" path="res://scenes/character.tscn" id="2_xefiq"]
-[ext_resource type="PackedScene" uid="uid://ch4i01cjwt5ho" path="res://scenes/spike.tscn" id="3_5hd7q"]
-[ext_resource type="PackedScene" uid="uid://cceu1unm3qtnf" path="res://scenes/checkpoint.tscn" id="4_ioy78"]
-[ext_resource type="PackedScene" uid="uid://cv6u7qs7vrong" path="res://scenes/BouncePad.tscn" id="5_aguo0"]
-[ext_resource type="PackedScene" uid="uid://cw8dji6hnh42" path="res://scenes/KillZone.tscn" id="6_6j3wd"]
-[ext_resource type="PackedScene" uid="uid://crgwvcqnd4alg" path="res://scenes/infinite_jump.tscn" id="7_hp87r"]
-[ext_resource type="PackedScene" uid="uid://dyhmmwsqovbs7" path="res://scenes/custom_gravity.tscn" id="8_mvjca"]
-[ext_resource type="PackedScene" uid="uid://dghcx84hkaxb2" path="res://scenes/JumpInd.tscn" id="9_f5esd"]
-[ext_resource type="PackedScene" uid="uid://b8kyo8bkxrgx3" path="res://scenes/GravInd.tscn" id="10_53yew"]
-[ext_resource type="PackedScene" uid="uid://banb5l0i47isv" path="res://scenes/end.tscn" id="11_5tpx0"]
+[ext_resource type="Texture2D" uid="uid://dhlpadtf0hrnw" path="res://art/tile map exterior 3.png" id="1_2eqvk"]
+[ext_resource type="PackedScene" uid="uid://qbky1xtmntd5" path="res://scenes/character.tscn" id="2_r5frt"]
+[ext_resource type="PackedScene" uid="uid://cw8dji6hnh42" path="res://scenes/KillZone.tscn" id="3_20eu8"]
+[ext_resource type="PackedScene" uid="uid://dwk775pcdjp3" path="res://scenes/props/pause.tscn" id="4_2eqvk"]
+[ext_resource type="PackedScene" uid="uid://ch4i01cjwt5ho" path="res://scenes/props/spike.tscn" id="4_7x113"]
+[ext_resource type="PackedScene" uid="uid://cceu1unm3qtnf" path="res://scenes/props/checkpoint.tscn" id="6_5tw4r"]
+[ext_resource type="PackedScene" uid="uid://banb5l0i47isv" path="res://scenes/props/end.tscn" id="8_w6uo3"]
+[ext_resource type="PackedScene" uid="uid://dlcah7qlrasmd" path="res://scenes/levels/lvl2.tscn" id="9_dn8pr"]
+[ext_resource type="PackedScene" uid="uid://dghcx84hkaxb2" path="res://scenes/JumpInd.tscn" id="9_uta0w"]
+[ext_resource type="PackedScene" uid="uid://b8kyo8bkxrgx3" path="res://scenes/GravInd.tscn" id="10_rhcxt"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ppyta"]
-texture = ExtResource("1_6sqmo")
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_r5frt"]
+texture = ExtResource("1_2eqvk")
 margins = Vector2i(3, 6)
 texture_region_size = Vector2i(17, 16)
 0:1/0 = 0
@@ -279,101 +278,118 @@ physics_layer_0/collision_layer = 1
 terrain_set_0/mode = 0
 terrain_set_0/terrain_0/name = "Terrain 0"
 terrain_set_0/terrain_0/color = Color(0.5, 0.34375, 0.25, 1)
-sources/2 = SubResource("TileSetAtlasSource_ppyta")
+sources/2 = SubResource("TileSetAtlasSource_r5frt")
 
 [node name="Level" type="Node2D" unique_id=270361057]
 texture_filter = 1
 
-[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=33864394]
-tile_map_data = PackedByteArray("AAD8/wMAAgAAAAQAAAD+/wMAAgABAAQAAAD9/wMAAgABAAQAAAD//wMAAgABAAQAAAAAAAMAAgABAAQAAAABAAMAAgABAAQAAAACAAMAAgABAAQAAAADAAMAAgABAAQAAAAEAAMAAgABAAQAAAAFAAMAAgABAAQAAAAGAAMAAgABAAQAAAAIAAMAAgABAAQAAAAHAAMAAgABAAQAAAALAAQAAgABAAQAAAAKAAQAAgAAAAQAAAAJAAMAAgACAAQAAAAMAAQAAgABAAQAAAAOAAQAAgABAAQAAAANAAQAAgABAAQAAAAPAAQAAgABAAQAAAAQAAQAAgABAAQAAAARAAQAAgACAAQAAAASAAMAAgAAAAMAAAATAAMAAgACAAMAAAATAAIAAgACAAEAAAASAAIAAgAAAAEAAAAIAP7/AgADAAQAAAAPAP//AgADAAQAAAAUAAIAAgABAAQAAAAVAAIAAgABAAQAAAAWAAIAAgABAAQAAAAXAAIAAgABAAQAAAAYAAIAAgABAAQAAAAZAAIAAgABAAQAAAAaAAIAAgABAAQAAAAbAAIAAgABAAQAAAAcAAIAAgABAAQAAAAdAAIAAgABAAQAAAAeAAIAAgABAAQAAAAfAAIAAgABAAQAAAAgAAIAAgABAAQAAAAhAAIAAgABAAQAAAAiAAIAAgABAAQAAAAjAAIAAgABAAQAAAAkAAIAAgABAAQAAAAfAPr/AgAAAAEAAAAfAPv/AgAAAAMAAAAgAPv/AgACAAMAAAAgAPr/AgAHAAQAAAAhAPr/AgACAAQAAAAlAAIAAgABAAMAAAAlAAEAAgAEAAIAAAAmAAEAAgABAAEAAAAnAAEAAgABAAEAAAAoAAEAAgABAAEAAAAmAAIAAgABAAMAAAAnAAIAAgAHAAMAAAAoAAIAAgABAAMAAAApAAIAAgACAAMAAAAqAAIAAgABAAQAAAApAAEAAgACAAEAAAArAAIAAgACAAQAAAApAP3/AgADAAQAAAAmAP3/AgADAAQAAAA=")
-tile_set = SubResource("TileSet_a1n5f")
-
-[node name="CharacterBody2D" parent="." unique_id=296329757 instance=ExtResource("2_xefiq")]
+[node name="CharacterBody2D" parent="." unique_id=296329757 instance=ExtResource("2_r5frt")]
 texture_filter = 1
 position = Vector2(0, 39)
 
-[node name="KillZone" parent="." unique_id=397063350 instance=ExtResource("6_6j3wd")]
+[node name="KillZone" parent="." unique_id=397063350 instance=ExtResource("3_20eu8")]
 position = Vector2(21, 113)
 
 [node name="Node" type="Node2D" parent="." unique_id=2126654056]
 
-[node name="Spike" parent="Node" unique_id=1538832471 instance=ExtResource("3_5hd7q")]
+[node name="Spike" parent="Node" unique_id=1538832471 instance=ExtResource("4_7x113")]
 position = Vector2(32, 48)
 metadata/_scene_painted = true
 
-[node name="Spike2" parent="Node" unique_id=1821383611 instance=ExtResource("3_5hd7q")]
+[node name="Spike2" parent="Node" unique_id=1821383611 instance=ExtResource("4_7x113")]
 position = Vector2(44, 48)
 metadata/_scene_painted = true
 
-[node name="Spike3" parent="Node" unique_id=1979947625 instance=ExtResource("3_5hd7q")]
+[node name="Spike3" parent="Node" unique_id=1979947625 instance=ExtResource("4_7x113")]
 position = Vector2(56, 48)
 metadata/_scene_painted = true
 
-[node name="BouncePad" parent="Node" unique_id=1701186719 instance=ExtResource("5_aguo0")]
-position = Vector2(80, 8)
-desactivate = true
+[node name="Spike4" parent="Node" unique_id=1421379610 instance=ExtResource("4_7x113")]
+position = Vector2(176, 65)
 metadata/_scene_painted = true
 
-[node name="BouncePad2" parent="Node" unique_id=1058104246 instance=ExtResource("5_aguo0")]
-position = Vector2(100, -68)
-desactivate = true
+[node name="Spike5" parent="Node" unique_id=1228635344 instance=ExtResource("4_7x113")]
+position = Vector2(187, 65)
 metadata/_scene_painted = true
 
-[node name="BouncePad3" parent="Node" unique_id=1841639920 instance=ExtResource("5_aguo0")]
-position = Vector2(192, -124)
+[node name="Spike6" parent="Node" unique_id=1198226165 instance=ExtResource("4_7x113")]
+position = Vector2(198, 65)
 metadata/_scene_painted = true
 
-[node name="BouncePad4" parent="Node" unique_id=11245781 instance=ExtResource("5_aguo0")]
-position = Vector2(52, -180)
-desactivate = true
+[node name="Spike7" parent="Node" unique_id=1407770260 instance=ExtResource("4_7x113")]
+position = Vector2(209, 65)
 metadata/_scene_painted = true
 
-[node name="BouncePad5" parent="Node" unique_id=1426413369 instance=ExtResource("5_aguo0")]
-position = Vector2(-148, -152)
+[node name="Spike8" parent="Node" unique_id=596084111 instance=ExtResource("4_7x113")]
+position = Vector2(220, 65)
 metadata/_scene_painted = true
 
-[node name="BouncePad6" parent="Node" unique_id=1712715252 instance=ExtResource("5_aguo0")]
-position = Vector2(-296, -140)
-double_jump = false
+[node name="Spike9" parent="Node" unique_id=923091363 instance=ExtResource("4_7x113")]
+position = Vector2(231, 65)
 metadata/_scene_painted = true
 
-[node name="BouncePad7" parent="Node" unique_id=487684818 instance=ExtResource("5_aguo0")]
-position = Vector2(308, -204)
+[node name="Spike10" parent="Node" unique_id=939972001 instance=ExtResource("4_7x113")]
+position = Vector2(242, 65)
 metadata/_scene_painted = true
 
-[node name="Checkpoint" parent="Node" unique_id=1982535773 instance=ExtResource("4_ioy78")]
-position = Vector2(200, 64)
+[node name="Spike11" parent="Node" unique_id=945199129 instance=ExtResource("4_7x113")]
+position = Vector2(253, 65)
 metadata/_scene_painted = true
 
-[node name="Checkpoint2" parent="Node" unique_id=666670199 instance=ExtResource("4_ioy78")]
-position = Vector2(264, -16)
+[node name="Spike12" parent="Node" unique_id=1918424028 instance=ExtResource("4_7x113")]
+position = Vector2(264, 65)
 metadata/_scene_painted = true
 
-[node name="Checkpoint3" parent="Node" unique_id=139810994 instance=ExtResource("4_ioy78")]
-position = Vector2(336, 32)
+[node name="Spike13" parent="Node" unique_id=1093787248 instance=ExtResource("4_7x113")]
+position = Vector2(275, 65)
 metadata/_scene_painted = true
 
-[node name="BouncePad8" parent="Node" unique_id=1840537609 instance=ExtResource("5_aguo0")]
-position = Vector2(468, -32)
+[node name="Spike14" parent="Node" unique_id=1030806201 instance=ExtResource("4_7x113")]
+position = Vector2(286, 65)
 metadata/_scene_painted = true
 
-[node name="BouncePad9" parent="Node" unique_id=1052586511 instance=ExtResource("5_aguo0")]
-position = Vector2(-40, 20)
-double_jump = false
+[node name="Spike15" parent="Node" unique_id=1809019855 instance=ExtResource("4_7x113")]
+position = Vector2(297, 65)
 metadata/_scene_painted = true
 
-[node name="infinite jump" parent="Node" unique_id=379786990 instance=ExtResource("7_hp87r")]
-position = Vector2(488, -112)
-scale = Vector2(-13.568435, 15.708956)
+[node name="Spike16" parent="Node" unique_id=1256503933 instance=ExtResource("4_7x113")]
+position = Vector2(957, 16)
+metadata/_scene_painted = true
 
-[node name="custom gravity" parent="." unique_id=1134354550 instance=ExtResource("8_mvjca")]
-position = Vector2(686, -74)
-scale = Vector2(5.5049205, 10.196062)
-gravity_dir = Vector2(0, -1)
+[node name="Spike17" parent="Node" unique_id=1499783945 instance=ExtResource("4_7x113")]
+position = Vector2(969, 16)
+metadata/_scene_painted = true
 
-[node name="InfJumpInd" parent="." unique_id=1742858740 instance=ExtResource("9_f5esd")]
+[node name="Spike18" parent="Node" unique_id=904245831 instance=ExtResource("4_7x113")]
+position = Vector2(1127, 16)
+metadata/_scene_painted = true
 
-[node name="GravInd" parent="." unique_id=1604754614 instance=ExtResource("10_53yew")]
+[node name="Spike19" parent="Node" unique_id=261859602 instance=ExtResource("4_7x113")]
+position = Vector2(1139, 16)
+metadata/_scene_painted = true
 
-[node name="end" parent="." unique_id=285096587 instance=ExtResource("11_5tpx0")]
-position = Vector2(577, 14)
+[node name="Spike20" parent="Node" unique_id=321386671 instance=ExtResource("4_7x113")]
+position = Vector2(1177, 16)
+metadata/_scene_painted = true
+
+[node name="Spike21" parent="Node" unique_id=2139727250 instance=ExtResource("4_7x113")]
+position = Vector2(1189, 16)
+metadata/_scene_painted = true
+
+[node name="InfJumpInd" parent="." unique_id=1742858740 instance=ExtResource("9_uta0w")]
+
+[node name="GravInd" parent="." unique_id=1604754614 instance=ExtResource("10_rhcxt")]
+
+[node name="Checkpoint3" parent="." unique_id=139810994 instance=ExtResource("6_5tw4r")]
+position = Vector2(381, 32)
+metadata/_scene_painted = true
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=33864394]
+tile_map_data = PackedByteArray("AAD8/wMAAgAAAAQAAAD+/wMAAgABAAQAAAD9/wMAAgABAAQAAAD//wMAAgABAAQAAAAAAAMAAgABAAQAAAABAAMAAgABAAQAAAACAAMAAgABAAQAAAADAAMAAgABAAQAAAAEAAMAAgABAAQAAAAFAAMAAgABAAQAAAAGAAMAAgABAAQAAAAIAAMAAgABAAQAAAAHAAMAAgABAAQAAAALAAQAAgABAAQAAAAKAAQAAgAAAAQAAAAJAAMAAgACAAQAAAAMAAQAAgABAAQAAAAOAAQAAgABAAQAAAANAAQAAgABAAQAAAAPAAQAAgABAAQAAAAQAAQAAgABAAQAAAARAAQAAgACAAQAAAASAAMAAgAAAAMAAAATAAMAAgACAAMAAAATAAIAAgACAAEAAAASAAIAAgAAAAEAAAAUAAIAAgABAAQAAAAVAAIAAgABAAQAAAAWAAIAAgABAAQAAAAXAAIAAgABAAQAAAAYAAIAAgABAAQAAAAZAAIAAgABAAQAAAAaAAIAAgABAAQAAAAbAAIAAgABAAQAAAAcAAIAAgABAAQAAAAdAAIAAgABAAQAAAAeAAIAAgABAAQAAAAfAAIAAgABAAQAAAAgAAIAAgABAAQAAAAhAAIAAgABAAQAAAAiAAIAAgABAAQAAAAjAAIAAgABAAQAAAAkAAIAAgABAAQAAAAlAAIAAgABAAMAAAAmAAEAAgABAAEAAAAnAAEAAgABAAEAAAAoAAEAAgABAAEAAAAmAAIAAgABAAMAAAAnAAIAAgAHAAMAAAAoAAIAAgABAAMAAAApAAEAAgACAAEAAAAlAAEAAgAAAAEAAAApAAIAAgACAAIAAAA1AAIAAgAAAAIAAAA1AAMAAgAAAAIAAAA1AAQAAgAAAAIAAAA1AAUAAgAAAAIAAAA1AAYAAgAAAAIAAAA1AAcAAgAAAAIAAAA2AAIAAgABAAIAAAA3AAIAAgABAAIAAAA4AAIAAgABAAIAAAA5AAIAAgABAAIAAAA6AAIAAgABAAIAAAA7AAIAAgACAAIAAAA7AAMAAgACAAIAAAA7AAQAAgACAAIAAAA7AAUAAgACAAIAAAA7AAYAAgACAAIAAAA6AAYAAgABAAIAAAA5AAYAAgABAAIAAAA4AAYAAgABAAIAAAA3AAYAAgABAAIAAAA2AAYAAgABAAIAAAA2AAUAAgABAAIAAAA2AAQAAgABAAIAAAA2AAMAAgABAAIAAAA3AAMAAgABAAIAAAA4AAMAAgABAAIAAAA5AAMAAgABAAIAAAA6AAMAAgABAAIAAAA6AAQAAgABAAIAAAA6AAUAAgABAAIAAAA5AAUAAgABAAIAAAA4AAUAAgABAAIAAAA3AAUAAgABAAIAAAA3AAQAAgABAAIAAAA4AAQAAgABAAIAAAA5AAQAAgABAAIAAAA2AAEAAgABAAEAAAA3AAEAAgABAAEAAAA4AAEAAgABAAEAAAA5AAEAAgABAAEAAAA6AAEAAgABAAEAAAA7AAEAAgACAAEAAAA7AAcAAgACAAIAAAA2AAcAAgABAAIAAAA3AAcAAgABAAIAAAA4AAcAAgABAAIAAAA5AAcAAgABAAIAAAA6AAcAAgABAAIAAAA1AAEAAgAAAAEAAABBAAEAAgAAAAEAAABCAAEAAgABAAEAAABDAAEAAgABAAEAAABFAAEAAgABAAEAAABEAAEAAgABAAEAAABGAAEAAgACAAEAAABBAAIAAgAAAAIAAABBAAMAAgAAAAIAAABBAAQAAgAAAAIAAABBAAUAAgAAAAIAAABBAAYAAgAAAAIAAABBAAcAAgAAAAIAAABGAAIAAgACAAIAAABGAAMAAgACAAIAAABGAAQAAgACAAIAAABGAAUAAgACAAIAAABGAAYAAgACAAIAAABGAAcAAgACAAIAAABCAAIAAgABAAIAAABDAAIAAgABAAIAAABEAAIAAgABAAIAAABFAAIAAgABAAIAAABFAAMAAgABAAIAAABFAAQAAgABAAIAAABFAAUAAgABAAIAAABFAAYAAgABAAIAAABEAAYAAgABAAIAAABDAAYAAgABAAIAAABCAAYAAgABAAIAAABCAAUAAgABAAIAAABCAAQAAgABAAIAAABCAAMAAgABAAIAAABDAAMAAgABAAIAAABEAAMAAgABAAIAAABEAAQAAgABAAIAAABEAAUAAgABAAIAAABDAAUAAgABAAIAAABDAAQAAgABAAIAAABCAAcAAgABAAIAAABDAAcAAgABAAIAAABEAAcAAgABAAIAAABFAAcAAgABAAIAAABPAAEAAgAAAAEAAABQAAEAAgABAAEAAABRAAEAAgABAAEAAABSAAEAAgABAAEAAABTAAEAAgABAAEAAABUAAEAAgABAAEAAABVAAEAAgABAAEAAABWAAEAAgABAAEAAABXAAEAAgABAAEAAABYAAEAAgABAAEAAABZAAEAAgABAAEAAABaAAEAAgABAAEAAABbAAEAAgABAAEAAABcAAEAAgABAAEAAABdAAEAAgABAAEAAABeAAEAAgABAAEAAABfAAEAAgABAAEAAABgAAEAAgABAAEAAABhAAEAAgABAAEAAABiAAEAAgABAAEAAABjAAEAAgABAAEAAABkAAEAAgABAAEAAABPAAIAAgAAAAIAAABPAAMAAgAAAAIAAABPAAQAAgAAAAIAAABPAAUAAgAAAAIAAABPAAYAAgAAAAIAAABPAAcAAgAAAAIAAABlAAEAAgACAAEAAABlAAIAAgACAAIAAABlAAMAAgACAAIAAABlAAQAAgACAAIAAABlAAUAAgACAAIAAABlAAYAAgACAAIAAABlAAcAAgACAAIAAABQAAIAAgABAAIAAABQAAMAAgABAAIAAABQAAQAAgABAAIAAABQAAUAAgABAAIAAABQAAYAAgABAAIAAABRAAYAAgABAAIAAABSAAYAAgABAAIAAABTAAYAAgABAAIAAABUAAYAAgABAAIAAABVAAYAAgABAAIAAABWAAYAAgABAAIAAABXAAYAAgABAAIAAABYAAYAAgABAAIAAABZAAYAAgABAAIAAABaAAYAAgABAAIAAABbAAYAAgABAAIAAABcAAYAAgABAAIAAABdAAYAAgABAAIAAABeAAYAAgABAAIAAABfAAYAAgABAAIAAABgAAYAAgABAAIAAABhAAYAAgABAAIAAABiAAYAAgABAAIAAABjAAYAAgABAAIAAABkAAYAAgABAAIAAABkAAUAAgABAAIAAABkAAQAAgABAAIAAABkAAMAAgABAAIAAABkAAIAAgABAAIAAABjAAIAAgABAAIAAABiAAIAAgABAAIAAABhAAIAAgABAAIAAABgAAIAAgABAAIAAABfAAIAAgABAAIAAABeAAIAAgABAAIAAABdAAIAAgABAAIAAABcAAIAAgABAAIAAABbAAIAAgABAAIAAABaAAIAAgABAAIAAABZAAIAAgABAAIAAABYAAIAAgABAAIAAABXAAIAAgABAAIAAABWAAIAAgABAAIAAABVAAIAAgABAAIAAABUAAIAAgABAAIAAABTAAIAAgABAAIAAABSAAIAAgABAAIAAABRAAIAAgABAAIAAABRAAMAAgABAAIAAABSAAMAAgABAAIAAABTAAMAAgABAAIAAABUAAMAAgABAAIAAABVAAMAAgABAAIAAABWAAMAAgABAAIAAABXAAMAAgABAAIAAABYAAMAAgABAAIAAABZAAMAAgABAAIAAABaAAMAAgABAAIAAABbAAMAAgABAAIAAABcAAMAAgABAAIAAABdAAMAAgABAAIAAABeAAMAAgABAAIAAABfAAMAAgABAAIAAABgAAMAAgABAAIAAABhAAMAAgABAAIAAABiAAMAAgABAAIAAABjAAMAAgABAAIAAABjAAQAAgABAAIAAABjAAUAAgABAAIAAABiAAUAAgABAAIAAABhAAUAAgABAAIAAABgAAUAAgABAAIAAABfAAUAAgABAAIAAABeAAUAAgABAAIAAABdAAUAAgABAAIAAABcAAUAAgABAAIAAABbAAUAAgABAAIAAABaAAUAAgABAAIAAABZAAUAAgABAAIAAABZAAQAAgABAAIAAABYAAQAAgABAAIAAABXAAQAAgABAAIAAABWAAQAAgABAAIAAABVAAQAAgABAAIAAABUAAQAAgABAAIAAABTAAQAAgABAAIAAABSAAQAAgABAAIAAABRAAQAAgABAAIAAABRAAUAAgABAAIAAABSAAUAAgABAAIAAABTAAUAAgABAAIAAABUAAUAAgABAAIAAABVAAUAAgABAAIAAABWAAUAAgABAAIAAABXAAUAAgABAAIAAABYAAUAAgABAAIAAABaAAQAAgABAAIAAABbAAQAAgABAAIAAABcAAQAAgABAAIAAABdAAQAAgABAAIAAABeAAQAAgABAAIAAABfAAQAAgABAAIAAABgAAQAAgABAAIAAABhAAQAAgABAAIAAABiAAQAAgABAAIAAABQAAcAAgABAAIAAABRAAcAAgABAAIAAABSAAcAAgABAAIAAABTAAcAAgABAAIAAABUAAcAAgABAAIAAABVAAcAAgABAAIAAABWAAcAAgABAAIAAABXAAcAAgABAAIAAABYAAcAAgABAAIAAABZAAcAAgABAAIAAABaAAcAAgABAAIAAABbAAcAAgABAAIAAABcAAcAAgABAAIAAABdAAcAAgABAAIAAABeAAcAAgABAAIAAABfAAcAAgABAAIAAABgAAcAAgABAAIAAABhAAcAAgABAAIAAABiAAcAAgABAAIAAABjAAcAAgABAAIAAABkAAcAAgABAAIAAAA=")
+tile_set = SubResource("TileSet_a1n5f")
+
+[node name="end" parent="." unique_id=316202942 instance=ExtResource("8_w6uo3")]
+position = Vector2(1704, 0)
+next_level = ExtResource("9_dn8pr")
+
+[node name="CanvasLayer" parent="." unique_id=1655466992 instance=ExtResource("4_2eqvk")]

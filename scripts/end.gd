@@ -24,9 +24,9 @@ func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 	$ColorRect.queue_free()
 	$AnimationPlayer.queue_free()
 	$AnimatedSprite2D.queue_free()
-	$Control.visible = true
+
 	get_tree().change_scene_to_file("res://scenes/control.tscn")
-	$Control.next = next_level
+
 
 func _on_area_entered(area: Area2D) -> void:
 	pass # Replace with function body.

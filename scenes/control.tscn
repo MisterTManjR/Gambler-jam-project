@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dchi0pi7cvpy3"]
 
-[ext_resource type="Script" uid="uid://cjgvcqcyxvqd6" path="res://control.gd" id="1_brbbq"]
+[ext_resource type="Script" uid="uid://cjgvcqcyxvqd6" path="res://scripts/control.gd" id="1_brbbq"]
 [ext_resource type="FontFile" uid="uid://cd4msbwbtjqh3" path="res://art/Pixellari.ttf" id="2_8n18e"]
 [ext_resource type="Theme" uid="uid://cunfy03x6vxk" path="res://art/theme.tres" id="3_tjwpk"]
 
@@ -19,12 +19,17 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
 script = ExtResource("1_brbbq")
 
 [node name="Panel" type="Panel" parent="." unique_id=243788818]
-layout_mode = 0
-offset_right = 1152.0
-offset_bottom = 648.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="MarginContainer" type="MarginContainer" parent="Panel" unique_id=2029089746]
 layout_mode = 1

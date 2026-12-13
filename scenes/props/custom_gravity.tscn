@@ -23,7 +23,7 @@ gravity = Vector3(0, 0, 0)
 color_ramp = SubResource("GradientTexture1D_q034m")
 
 [node name="custom gravity" type="Area2D" unique_id=379786990]
-collision_layer = 33
+collision_layer = 32
 gravity_space_override = 3
 script = ExtResource("1_23vov")
 
@@ -44,3 +44,6 @@ region_rect = Rect2(0, 0, 32, 32)
 modulate = Color(1, 1, 0.68235296, 1)
 texture = ExtResource("3_p844i")
 process_material = SubResource("ParticleProcessMaterial_23vov")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

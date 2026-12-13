@@ -1,9 +1,8 @@
 [gd_scene format=3 uid="uid://banb5l0i47isv"]
 
-[ext_resource type="Script" uid="uid://531g7fyjgx14" path="res://scenes/end.gd" id="1_3d26k"]
+[ext_resource type="Script" uid="uid://531g7fyjgx14" path="res://scripts/end.gd" id="1_3d26k"]
 [ext_resource type="PackedScene" uid="uid://c6k5nnpbypshi" path="res://scenes/main_menu.tscn" id="2_bvfni"]
 [ext_resource type="Texture2D" uid="uid://c335tr2od31gx" path="res://art/door.png" id="2_p7m4f"]
-[ext_resource type="PackedScene" uid="uid://dchi0pi7cvpy3" path="res://scenes/control.tscn" id="3_p7m4f"]
 
 [sub_resource type="Animation" id="Animation_bvfni"]
 resource_name = "open"
@@ -101,7 +100,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_sf0ys")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"open",
 "speed": 10.0
 }]
@@ -133,8 +132,6 @@ frame_progress = 0.69570446
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2025065385]
 shape = SubResource("RectangleShape2D_a1n5f")
-
-[node name="Control" parent="." unique_id=1495980565 instance=ExtResource("3_p7m4f")]
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

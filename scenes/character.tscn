@@ -539,7 +539,6 @@ monitorable = false
 shape = SubResource("RectangleShape2D_a1n5f")
 
 [node name="Area of detect gravity" type="Area2D" parent="." unique_id=2024583284]
-collision_layer = 0
 collision_mask = 32
 monitorable = false
 

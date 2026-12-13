@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://djjeddf4c36km"]
 
-[ext_resource type="Script" uid="uid://cadbn6en734xk" path="res://scenes/new_gd_script.gd" id="1_2epne"]
+[ext_resource type="Script" uid="uid://cadbn6en734xk" path="res://scripts/new_gd_script.gd" id="1_2epne"]
 [ext_resource type="Theme" uid="uid://cunfy03x6vxk" path="res://art/theme.tres" id="1_3shnc"]
 [ext_resource type="FontFile" uid="uid://cd4msbwbtjqh3" path="res://art/Pixellari.ttf" id="1_p0wlc"]
 
@@ -62,6 +62,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 1
 script = ExtResource("1_2epne")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1306997440]
@@ -81,24 +82,8 @@ theme_override_constants/margin_bottom = 50
 
 [node name="Panel" type="Panel" parent="MarginContainer" unique_id=1725308054]
 layout_mode = 2
+mouse_filter = 1
 theme_override_styles/panel = SubResource("StyleBoxFlat_p0wlc")
-
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/Panel" unique_id=1836667608]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_top = 55
-
-[node name="Button" type="Button" parent="MarginContainer/Panel" unique_id=577861558]
-layout_mode = 1
-offset_right = 134.0
-offset_bottom = 39.0
-theme = ExtResource("1_3shnc")
-theme_override_font_sizes/font_size = 34
-text = "exit"
 
 [node name="MarginContainer2" type="MarginContainer" parent="MarginContainer/Panel" unique_id=1522849565]
 layout_mode = 1
@@ -111,6 +96,7 @@ theme_override_constants/margin_top = 56
 
 [node name="Panel" type="Panel" parent="MarginContainer/Panel/MarginContainer2" unique_id=1365165007]
 layout_mode = 2
+mouse_filter = 1
 theme_override_styles/panel = SubResource("StyleBoxFlat_4t8cu")
 
 [node name="MarginContainer" type="MarginContainer" parent="MarginContainer/Panel/MarginContainer2/Panel" unique_id=1251213036]
@@ -123,7 +109,7 @@ grow_vertical = 2
 theme_override_constants/margin_left = 20
 theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 20
-theme_override_constants/margin_bottom = 20
+theme_override_constants/margin_bottom = 30
 
 [node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/Panel/MarginContainer2/Panel/MarginContainer" unique_id=1141962823]
 layout_mode = 2
@@ -145,6 +131,24 @@ theme = ExtResource("1_3shnc")
 theme_override_font_sizes/font_size = 34
 text = "level 1
 "
+
+[node name="Button" type="Button" parent="MarginContainer/Panel/MarginContainer2/Panel" unique_id=577861558]
+custom_maximum_size = Vector2(-1, 22.96)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -61.0
+offset_top = -43.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_behavior_recursive = 2
+mouse_force_pass_scroll_events = false
+theme = ExtResource("1_3shnc")
+theme_override_font_sizes/font_size = 23
+text = "exit"
 
 [node name="Label" type="Label" parent="MarginContainer/Panel/MarginContainer2/Panel" unique_id=691053532]
 layout_mode = 1
@@ -174,6 +178,6 @@ color = Color(0, 0, 0, 0)
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=499670097]
 libraries/ = SubResource("AnimationLibrary_2epne")
 
-[connection signal="button_up" from="MarginContainer/Panel/Button" to="." method="_on_button_button_up"]
 [connection signal="button_up" from="MarginContainer/Panel/MarginContainer2/Panel/MarginContainer/ScrollContainer/SplitContainer/LevelButton" to="." method="_on_level_button_button_up"]
+[connection signal="button_up" from="MarginContainer/Panel/MarginContainer2/Panel/Button" to="." method="_on_button_button_up"]
 [connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

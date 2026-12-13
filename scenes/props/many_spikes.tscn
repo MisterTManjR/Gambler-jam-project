@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://0a8yjnwv2v22"]
+
+[ext_resource type="Script" uid="uid://dpdjuvkfsxk2t" path="res://scripts/spike.gd" id="1_m111m"]
+[ext_resource type="Texture2D" uid="uid://cinpwuscbthyh" path="res://art/spike.png" id="2_binlq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pwycd"]
+size = Vector2(8, 4)
+
+[node name="Spike" type="Area2D" unique_id=1538832471]
+script = ExtResource("1_m111m")
+
+[node name="1" type="CollisionShape2D" parent="." unique_id=1656434081]
+position = Vector2(0, -1)
+scale = Vector2(0.5, 0.5)
+shape = SubResource("RectangleShape2D_pwycd")
+
+[node name="Sprite2D" type="Sprite2D" parent="1" unique_id=904879867]
+position = Vector2(0, -4)
+scale = Vector2(2, 2)
+texture = ExtResource("2_binlq")
+offset = Vector2(0.5, 0)
+
+[node name="2" type="CollisionShape2D" parent="." unique_id=1072951386]
+position = Vector2(10, -1)
+scale = Vector2(0.5, 0.5)
+shape = SubResource("RectangleShape2D_pwycd")
+
+[node name="Sprite2D" type="Sprite2D" parent="2" unique_id=1765057121]
+position = Vector2(0, -4)
+scale = Vector2(2, 2)
+texture = ExtResource("2_binlq")
+offset = Vector2(0.5, 0)
+
+[node name="3" type="CollisionShape2D" parent="." unique_id=1516417410]
+position = Vector2(20, -1)
+scale = Vector2(0.5, 0.5)
+shape = SubResource("RectangleShape2D_pwycd")
+
+[node name="Sprite2D" type="Sprite2D" parent="3" unique_id=742444198]
+position = Vector2(0, -4)
+scale = Vector2(2, 2)
+texture = ExtResource("2_binlq")
+offset = Vector2(0.5, 0)
+
+[node name="4" type="CollisionShape2D" parent="." unique_id=1738424773]
+position = Vector2(-10, -1)
+scale = Vector2(0.5, 0.5)
+shape = SubResource("RectangleShape2D_pwycd")
+
+[node name="Sprite2D" type="Sprite2D" parent="4" unique_id=314606078]
+position = Vector2(0, -4)
+scale = Vector2(2, 2)
+texture = ExtResource("2_binlq")
+offset = Vector2(0.5, 0)
+
+[node name="5" type="CollisionShape2D" parent="." unique_id=1311567151]
+position = Vector2(-20, -1)
+scale = Vector2(0.5, 0.5)
+shape = SubResource("RectangleShape2D_pwycd")
+
+[node name="Sprite2D" type="Sprite2D" parent="5" unique_id=2092873893]
+position = Vector2(0, -4)
+scale = Vector2(2, 2)
+texture = ExtResource("2_binlq")
+offset = Vector2(0.5, 0)
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
