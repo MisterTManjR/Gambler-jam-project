@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dghcx84hkaxb2"]
 
-[ext_resource type="Script" uid="uid://bnjqg7556nusc" path="res://scenes/infjump_ind.gd" id="1_swwjj"]
-[ext_resource type="Shader" uid="uid://dq8ooaho7g0x6" path="res://scenes/InfJumpInd.gdshader" id="2_ij4ot"]
+[ext_resource type="Script" uid="uid://bnjqg7556nusc" path="res://scripts/infjump_ind.gd" id="1_swwjj"]
+[ext_resource type="Shader" uid="uid://dq8ooaho7g0x6" path="res://scripts/InfJumpInd.gdshader" id="2_ij4ot"]
 [ext_resource type="FontFile" uid="uid://cd4msbwbtjqh3" path="res://art/Pixellari.ttf" id="3_e60k3"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_4t8cu"]
