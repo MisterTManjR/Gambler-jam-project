@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://cgehiwgq5yk6w" path="res://art/point.png" id="3_p844i"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_q034m"]
-size = Vector2(21.3, 21.3)
+size = Vector2(21.65, 21.3)
 
 [sub_resource type="Gradient" id="Gradient_bu1b5"]
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
@@ -23,12 +23,14 @@ gravity = Vector3(0, 0, 0)
 color_ramp = SubResource("GradientTexture1D_q034m")
 
 [node name="custom gravity" type="Area2D" unique_id=379786990]
-collision_layer = 0
+collision_layer = 33
 gravity_space_override = 3
 script = ExtResource("1_23vov")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=120712368]
 self_modulate = Color(1, 1, 1, 0)
+light_mask = 32
+position = Vector2(0.17500019, 0)
 shape = SubResource("RectangleShape2D_q034m")
 
 [node name="Sprite2D" type="Sprite2D" parent="CollisionShape2D" unique_id=900348548]

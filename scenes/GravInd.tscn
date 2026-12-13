@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://b8kyo8bkxrgx3"]
+
+[ext_resource type="Script" uid="uid://drsmhti7sevcf" path="res://scenes/grav_ind.gd" id="1_swwjj"]
+[ext_resource type="Shader" uid="uid://dvcpmhpoqum3q" path="res://scenes/GravInd.gdshader" id="2_swwjj"]
+[ext_resource type="FontFile" uid="uid://cd4msbwbtjqh3" path="res://art/Pixellari.ttf" id="3_e60k3"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4t8cu"]
+shader = ExtResource("2_swwjj")
+
+[node name="GravInd" type="CanvasLayer" unique_id=1742858740]
+script = ExtResource("1_swwjj")
+
+[node name="Control" type="Control" parent="." unique_id=895927229]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="Control" unique_id=691023103]
+material = SubResource("ShaderMaterial_4t8cu")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Control" unique_id=916700837]
+z_index = 1
+layout_mode = 0
+offset_left = 12.0
+offset_top = 601.0
+offset_right = 166.0
+offset_bottom = 625.0
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("3_e60k3")
+theme_override_font_sizes/font_size = 23
+text = "LEVITATION"
+
+[node name="Label2" type="Label" parent="Control" unique_id=808585336]
+z_index = 1
+layout_mode = 0
+offset_left = 2.0
+offset_top = 627.0
+offset_right = 210.0
+offset_bottom = 643.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_e60k3")
+theme_override_font_sizes/font_size = 12
+text = "LEVITATE WHILE IN ZONE!"

@@ -538,4 +538,12 @@ monitorable = false
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area of detect infinite jump" unique_id=370757449]
 shape = SubResource("RectangleShape2D_a1n5f")
 
+[node name="Area of detect gravity" type="Area2D" parent="." unique_id=2024583284]
+collision_layer = 0
+collision_mask = 32
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area of detect gravity" unique_id=1947325132]
+shape = SubResource("RectangleShape2D_a1n5f")
+
 [connection signal="timeout" from="dash timer" to="." method="_on_dash_timer_timeout"]

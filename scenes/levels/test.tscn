@@ -8,6 +8,8 @@
 [ext_resource type="PackedScene" uid="uid://cw8dji6hnh42" path="res://scenes/KillZone.tscn" id="6_6j3wd"]
 [ext_resource type="PackedScene" uid="uid://crgwvcqnd4alg" path="res://scenes/infinite_jump.tscn" id="7_hp87r"]
 [ext_resource type="PackedScene" uid="uid://dyhmmwsqovbs7" path="res://scenes/custom_gravity.tscn" id="8_mvjca"]
+[ext_resource type="PackedScene" uid="uid://dghcx84hkaxb2" path="res://scenes/JumpInd.tscn" id="9_f5esd"]
+[ext_resource type="PackedScene" uid="uid://b8kyo8bkxrgx3" path="res://scenes/GravInd.tscn" id="10_53yew"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ppyta"]
 texture = ExtResource("1_6sqmo")
@@ -367,3 +369,7 @@ scale = Vector2(-13.568435, 15.708956)
 position = Vector2(686, -74)
 scale = Vector2(5.5049205, 10.196062)
 gravity_dir = Vector2(0, -1)
+
+[node name="InfJumpInd" parent="." unique_id=1742858740 instance=ExtResource("9_f5esd")]
+
+[node name="GravInd" parent="." unique_id=1604754614 instance=ExtResource("10_53yew")]

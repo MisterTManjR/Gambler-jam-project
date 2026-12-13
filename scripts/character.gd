@@ -20,6 +20,10 @@ var dash_cancel: bool = false##for dash-jump cancel mechanism
 const const_speed:int = 200## the maxium speed
 const jump:int = -350##the jump force
 const accel_speed:int = 4##the speed of the accel
+var was_in_inf_zone = false
+var was_in_grav_zone = false
+@onready var grav_ind = $"../GravInd"
+@onready var inf_jump_ind = $"../InfJumpInd"
 @onready var sprite:AnimatedSprite2D = $AnimatedSprite2D##the sprite node
 
 func _ready() -> void:
@@ -147,6 +151,20 @@ func _physics_process(delta: float) -> void:
 				accel = 0
 			velocity.x = move_toward(velocity.x, 0, const_speed)
 	move_and_slide()
+	var is_in_inf_zone = $"Area of detect infinite jump".has_overlapping_areas()
+	if is_in_inf_zone != was_in_inf_zone:
+		if is_in_inf_zone:
+			inf_jump_ind.fade_ind(1.0)
+		else:
+			inf_jump_ind.fade_ind(0.0)
+		was_in_inf_zone = is_in_inf_zone
+	var is_in_grav_zone = $"Area of detect gravity".has_overlapping_areas()
+	if is_in_grav_zone != was_in_grav_zone:
+		if is_in_grav_zone:
+			grav_ind.fade_ind(1.0)
+		else:
+			grav_ind.fade_ind(0.0)
+		was_in_grav_zone = is_in_grav_zone
 #endregion
 #region animations
 	# Animation, only plays if the animation exists and isnt already playing
