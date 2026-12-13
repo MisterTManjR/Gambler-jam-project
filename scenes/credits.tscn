@@ -44,8 +44,19 @@ theme_override_constants/margin_top = 55
 layout_mode = 2
 focus_mode = 2
 theme = ExtResource("1_0bpdh")
-theme_override_font_sizes/normal_font_size = 39
-text = "main menu: maaack's-minimal-game-template"
+theme_override_font_sizes/normal_font_size = 32
+text = "MisterT |  Parallax Backgrounds,
+
+megaloeno | mayority of code, mod system, upgrade itch.io page,lead developer
+
+Silverhex | SFX, Creative Lead
+
+Danh | 2D Sprite Animation;  Writing obstacles
+
+we use git and linux created by Linus Torvalds 
+
+
+main menu: maaack's-minimal-game-template"
 tab_size = 8
 selection_enabled = true
 
