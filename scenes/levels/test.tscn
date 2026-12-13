@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://dyhmmwsqovbs7" path="res://scenes/custom_gravity.tscn" id="8_mvjca"]
 [ext_resource type="PackedScene" uid="uid://dghcx84hkaxb2" path="res://scenes/JumpInd.tscn" id="9_f5esd"]
 [ext_resource type="PackedScene" uid="uid://b8kyo8bkxrgx3" path="res://scenes/GravInd.tscn" id="10_53yew"]
+[ext_resource type="PackedScene" uid="uid://banb5l0i47isv" path="res://scenes/end.tscn" id="11_5tpx0"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ppyta"]
 texture = ExtResource("1_6sqmo")
@@ -373,3 +374,6 @@ gravity_dir = Vector2(0, -1)
 [node name="InfJumpInd" parent="." unique_id=1742858740 instance=ExtResource("9_f5esd")]
 
 [node name="GravInd" parent="." unique_id=1604754614 instance=ExtResource("10_53yew")]
+
+[node name="end" parent="." unique_id=285096587 instance=ExtResource("11_5tpx0")]
+position = Vector2(577, 14)

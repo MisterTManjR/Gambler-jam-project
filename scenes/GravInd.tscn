@@ -38,7 +38,7 @@ theme_override_colors/font_color = Color(1, 1, 0, 1)
 theme_override_constants/outline_size = 3
 theme_override_fonts/font = ExtResource("3_e60k3")
 theme_override_font_sizes/font_size = 23
-text = "LEVITATION"
+text = "  GRAVITY"
 
 [node name="Label2" type="Label" parent="Control" unique_id=808585336]
 z_index = 1
@@ -50,4 +50,4 @@ offset_bottom = 643.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("3_e60k3")
 theme_override_font_sizes/font_size = 12
-text = "LEVITATE WHILE IN ZONE!"
+text = "  THE GRAViTY CHANGES!"

@@ -1,72 +1,8 @@
 [gd_scene format=3 uid="uid://djjeddf4c36km"]
 
+[ext_resource type="Script" uid="uid://cadbn6en734xk" path="res://scenes/new_gd_script.gd" id="1_2epne"]
 [ext_resource type="Theme" uid="uid://cunfy03x6vxk" path="res://art/theme.tres" id="1_3shnc"]
 [ext_resource type="FontFile" uid="uid://cd4msbwbtjqh3" path="res://art/Pixellari.ttf" id="1_p0wlc"]
-
-[sub_resource type="GDScript" id="GDScript_3shnc"]
-script/source = "extends Control
-var button_press_scene
-var button_scene = preload(\"res://scenes/level_button.tscn\")
-
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	
-	var res = DirAccess.get_files_at(\"res://scenes/levels\")
-	var custom = DirAccess.get_files_at(\"user://levels\")
-	DirAccess.make_dir_absolute(\"user://levels\")
-	print()
-	print(DirAccess.get_files_at(\"user://\"))
-	print(DirAccess.get_directories_at(\"user://\"))
-	print(\"oooooooo\")
-	var count = 0
-	for scene in res:
-		count += 1
-		print(scene)
-		#print(type_string(scene))
-		var button = button_scene.instantiate()
-		
-		%SplitContainer.add_child(button)
-		#print($MarginContainer/Panel/MarginContainer2/Panel/SplitContainer.get_child(count -1))
-		%SplitContainer.get_child(count).text = str(scene).replace(\".tscn\",\"\")
-		%SplitContainer.get_child(count).scene = str(\"res://scenes/\"+scene)
-	
-	for scene in custom:
-		count += 1
-		print(scene)
-		#print(type_string(scene))
-		var button = button_scene.instantiate()
-		
-		%SplitContainer.add_child(button)
-		#print($MarginContainer/Panel/MarginContainer2/Panel/SplitContainer.get_child(count -1))
-		%SplitContainer.get_child(count).text = str(scene).replace(\".tscn\",\"\")
-		%SplitContainer.get_child(count).scene = str(\"user://levels/\"+scene)
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-
-
-func change(scene):
-	print(\"------\")
-	print(scene)
-	
-	#print(type_string(scene))
-	button_press_scene = str(scene)
-	$AnimationPlayer.play(\"change\")
-
-
-func _on_animation_player_animation_finished(anim_name: StringName) -> void:
-	print(button_press_scene)
-	print(button_scene)
-	#print(type_string(button_scene))
-	#print(type_string(button_press_scene))
-	get_tree().change_scene_to_file(button_press_scene)
-
-
-func _on_button_button_up() -> void:
-	get_tree().change_scene_to_file(\"res://scenes/main_menu.tscn\")
-"
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p0wlc"]
 bg_color = Color(0.3515629, 0.35156292, 0.35156274, 1)
@@ -126,7 +62,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = SubResource("GDScript_3shnc")
+script = ExtResource("1_2epne")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1306997440]
 layout_mode = 1
@@ -177,25 +113,33 @@ theme_override_constants/margin_top = 56
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_4t8cu")
 
-[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/Panel/MarginContainer2/Panel" unique_id=1141962823]
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/Panel/MarginContainer2/Panel" unique_id=1251213036]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/Panel/MarginContainer2/Panel/MarginContainer" unique_id=1141962823]
+layout_mode = 2
 theme_override_constants/scrollbar_h_separation = 4
 theme_override_constants/scrollbar_v_separation = 5
 horizontal_scroll_mode = 0
 
-[node name="SplitContainer" type="VBoxContainer" parent="MarginContainer/Panel/MarginContainer2/Panel/ScrollContainer" unique_id=542377358]
+[node name="SplitContainer" type="VBoxContainer" parent="MarginContainer/Panel/MarginContainer2/Panel/MarginContainer/ScrollContainer" unique_id=542377358]
 unique_name_in_owner = true
 propagate_maximum_size = false
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="LevelButton" type="Button" parent="MarginContainer/Panel/MarginContainer2/Panel/ScrollContainer/SplitContainer" unique_id=2002052126]
+[node name="LevelButton" type="Button" parent="MarginContainer/Panel/MarginContainer2/Panel/MarginContainer/ScrollContainer/SplitContainer" unique_id=2002052126]
+visible = false
 layout_mode = 2
 theme = ExtResource("1_3shnc")
 theme_override_font_sizes/font_size = 34
@@ -211,7 +155,7 @@ anchor_bottom = 1.0
 offset_top = -16.0
 grow_horizontal = 2
 grow_vertical = 0
-text = "W.I.P: More levels to be added"
+text = "You can add or create more levels! check how in the itch.io page"
 label_settings = SubResource("LabelSettings_a1n5f")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=349693969]
@@ -231,5 +175,5 @@ color = Color(0, 0, 0, 0)
 libraries/ = SubResource("AnimationLibrary_2epne")
 
 [connection signal="button_up" from="MarginContainer/Panel/Button" to="." method="_on_button_button_up"]
-[connection signal="button_up" from="MarginContainer/Panel/MarginContainer2/Panel/ScrollContainer/SplitContainer/LevelButton" to="." method="_on_level_button_button_up"]
+[connection signal="button_up" from="MarginContainer/Panel/MarginContainer2/Panel/MarginContainer/ScrollContainer/SplitContainer/LevelButton" to="." method="_on_level_button_button_up"]
 [connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

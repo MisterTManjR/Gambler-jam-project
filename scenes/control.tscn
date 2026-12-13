@@ -1,0 +1,95 @@
+[gd_scene format=3 uid="uid://dchi0pi7cvpy3"]
+
+[ext_resource type="Script" uid="uid://cjgvcqcyxvqd6" path="res://control.gd" id="1_brbbq"]
+[ext_resource type="FontFile" uid="uid://cd4msbwbtjqh3" path="res://art/Pixellari.ttf" id="2_8n18e"]
+[ext_resource type="Theme" uid="uid://cunfy03x6vxk" path="res://art/theme.tres" id="3_tjwpk"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_a1n5f"]
+font = ExtResource("2_8n18e")
+font_size = 100
+
+[sub_resource type="LabelSettings" id="LabelSettings_q034m"]
+font = ExtResource("2_8n18e")
+font_size = 17
+
+[node name="Control" type="Control" unique_id=1495980565]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_brbbq")
+
+[node name="Panel" type="Panel" parent="." unique_id=243788818]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel" unique_id=2029089746]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_top = 59
+theme_override_constants/margin_bottom = 420
+
+[node name="Label" type="Label" parent="Panel/MarginContainer" unique_id=1643372134]
+layout_mode = 2
+text = "you complete the level!"
+label_settings = SubResource("LabelSettings_a1n5f")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="Panel/MarginContainer/Label" unique_id=1700937233]
+visible = false
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -24.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "there is no more levels"
+label_settings = SubResource("LabelSettings_q034m")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MarginContainer2" type="MarginContainer" parent="Panel" unique_id=903646709]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 300
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 50
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel/MarginContainer2" unique_id=661665359]
+layout_mode = 2
+
+[node name="main menu" type="Button" parent="Panel/MarginContainer2/HBoxContainer" unique_id=2091414853]
+layout_mode = 2
+size_flags_horizontal = 3
+offset_transform_scale = Vector2(2, 2)
+offset_transform_visual_only = false
+theme = ExtResource("3_tjwpk")
+theme_override_font_sizes/font_size = 100
+text = "Main Menu"
+
+[node name="next" type="Button" parent="Panel/MarginContainer2/HBoxContainer" unique_id=567400855]
+layout_mode = 2
+size_flags_horizontal = 3
+offset_transform_scale = Vector2(2, 2)
+offset_transform_visual_only = false
+theme = ExtResource("3_tjwpk")
+theme_override_font_sizes/font_size = 100
+text = "Next"
+
+[connection signal="button_up" from="Panel/MarginContainer2/HBoxContainer/main menu" to="." method="_on_main_menu_button_up"]
+[connection signal="button_up" from="Panel/MarginContainer2/HBoxContainer/next" to="." method="_on_next_button_up"]
