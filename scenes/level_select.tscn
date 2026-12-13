@@ -10,8 +10,13 @@ var button_scene = preload(\"res://scenes/level_button.tscn\")
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	var res = DirAccess.get_files_at(\"res://scenes\")
-	print(DirAccess.get_files_at(\"res://scenes\"))
+	
+	var res = DirAccess.get_files_at(\"res://scenes/levels\")
+	var custom = DirAccess.get_files_at(\"user://levels\")
+	DirAccess.make_dir_absolute(\"user://levels\")
+	print()
+	print(DirAccess.get_files_at(\"user://\"))
+	print(DirAccess.get_directories_at(\"user://\"))
 	print(\"oooooooo\")
 	var count = 0
 	for scene in res:
@@ -25,6 +30,16 @@ func _ready() -> void:
 		%SplitContainer.get_child(count).text = str(scene).replace(\".tscn\",\"\")
 		%SplitContainer.get_child(count).scene = str(\"res://scenes/\"+scene)
 	
+	for scene in custom:
+		count += 1
+		print(scene)
+		#print(type_string(scene))
+		var button = button_scene.instantiate()
+		
+		%SplitContainer.add_child(button)
+		#print($MarginContainer/Panel/MarginContainer2/Panel/SplitContainer.get_child(count -1))
+		%SplitContainer.get_child(count).text = str(scene).replace(\".tscn\",\"\")
+		%SplitContainer.get_child(count).scene = str(\"user://levels/\"+scene)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
