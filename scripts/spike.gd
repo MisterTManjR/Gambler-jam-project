@@ -12,5 +12,6 @@ func _process(delta: float) -> void:
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player"):
-		body.global_position = body.checkpoint_pos
-		body.velocity = Vector2.ZERO
+		#body.global_position = body.checkpoint_pos
+		#body.velocity = Vector2.ZERO
+		body.death()

@@ -183,6 +183,3 @@ tile_map_data = PackedByteArray("AAD8/wMAAgAAAAQAAAD+/wMAAgABAAQAAAD9/wMAAgABAAE
 tile_set = SubResource("TileSet_a1n5f")
 
 [node name="CharacterBody2D" parent="." unique_id=296329757 instance=ExtResource("2_iyx0m")]
-
-[node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=1217238770]
-zoom = Vector2(4.065, 4.065)

@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://68rnlyi1aelg" path="res://art/shadow.svg" id="3_lrhn5"]
 [ext_resource type="Texture2D" uid="uid://v223c55c6uh6" path="res://art/DashAnimTemp.png" id="4_0dpix"]
 [ext_resource type="Texture2D" uid="uid://do8wco14sx7ve" path="res://art/WalkingAnim.png" id="4_my7n2"]
+[ext_resource type="Texture2D" uid="uid://dxkw0yv1f2uv3" path="res://art/death.png" id="5_2hyy3"]
 [ext_resource type="Texture2D" uid="uid://kaykw8wuj3tu" path="res://art/Falling-sheet.png" id="6_0dpix"]
 [ext_resource type="Texture2D" uid="uid://clyh8pdjcap4v" path="res://art/Jumping-sheet.png" id="7_2hyy3"]
 [ext_resource type="Texture2D" uid="uid://bjkx5nlr2ups3" path="res://art/dash circle.png" id="8_a5ia6"]
@@ -41,7 +42,7 @@ anim_speed_min = 0.65999997
 anim_speed_max = 0.90999997
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wu84c"]
-size = Vector2(7, 17)
+size = Vector2(7, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_bj47h"]
 atlas = ExtResource("4_0dpix")
@@ -58,6 +59,54 @@ region = Rect2(64, 0, 32, 32)
 [sub_resource type="AtlasTexture" id="AtlasTexture_sougf"]
 atlas = ExtResource("4_0dpix")
 region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_41u22"]
+atlas = ExtResource("5_2hyy3")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8vsun"]
+atlas = ExtResource("5_2hyy3")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8rpqn"]
+atlas = ExtResource("5_2hyy3")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i0gp7"]
+atlas = ExtResource("5_2hyy3")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_imt6f"]
+atlas = ExtResource("5_2hyy3")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ofy33"]
+atlas = ExtResource("5_2hyy3")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3et6r"]
+atlas = ExtResource("5_2hyy3")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_so3kc"]
+atlas = ExtResource("5_2hyy3")
+region = Rect2(224, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ohau6"]
+atlas = ExtResource("5_2hyy3")
+region = Rect2(256, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tc861"]
+atlas = ExtResource("5_2hyy3")
+region = Rect2(288, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bgres"]
+atlas = ExtResource("5_2hyy3")
+region = Rect2(320, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f4rt1"]
+atlas = ExtResource("11_ih8y6")
+region = Rect2(192, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rkhd4"]
 atlas = ExtResource("2_rkhd4")
@@ -168,6 +217,47 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_41u22")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8vsun")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8rpqn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i0gp7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_imt6f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ofy33")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3et6r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_so3kc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ohau6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tc861")
+}, {
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_bgres")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f4rt1")
+}],
+"loop": 0,
+"name": &"death",
+"speed": 17.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_rkhd4")
 }],
 "loop": 1,
@@ -263,6 +353,81 @@ animations = [{
 "speed": 23.0
 }]
 
+[sub_resource type="Animation" id="Animation_irmqu"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ColorRect:color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_2hyy3"]
+resource_name = "death"
+length = 1.2667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.56666666, 0.8666667, 0.96666664, 1.2667),
+"transitions": PackedFloat32Array(1.7411023, 3.3635848, 0.4829682, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 1), Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ColorRect:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.56666666, 1.2666667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.9),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"restart_from_checkpoint"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_irmqu"]
+_data = {
+&"RESET": SubResource("Animation_irmqu"),
+&"death": SubResource("Animation_2hyy3")
+}
+
 [sub_resource type="Curve" id="Curve_5b218"]
 _data = [Vector2(0, 1), 0.0, -1.3446703, 0, 0, Vector2(1, 0), 0.4765593, 0.0, 0, 0]
 point_count = 2
@@ -320,7 +485,7 @@ wait_time = 0.66
 one_shot = true
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=1476448553]
-position = Vector2(0.5, 0.5)
+position = Vector2(0.5, 0)
 shape = SubResource("RectangleShape2D_wu84c")
 
 [node name="RayCast2D" type="RayCast2D" parent="." unique_id=2105252227]
@@ -340,11 +505,11 @@ texture = ExtResource("3_lrhn5")
 offset = Vector2(0, 9.53)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2122149818]
-position = Vector2(0, 1)
 sprite_frames = SubResource("SpriteFrames_q034m")
-animation = &"falling"
-frame_progress = 0.19696665
 speed_scale = 5.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1198792409]
+libraries/ = SubResource("AnimationLibrary_irmqu")
 
 [node name="GPUParticles2D2" type="GPUParticles2D" parent="." unique_id=1995062667]
 emitting = false
@@ -354,5 +519,19 @@ lifetime = 0.2
 one_shot = true
 local_coords = true
 process_material = SubResource("ParticleProcessMaterial_q034m")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1175951944]
+position = Vector2(6, -4)
+zoom = Vector2(4.065, 4.065)
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1277771297]
+visible = false
+light_mask = 0
+z_index = 20
+offset_left = -111044.0
+offset_top = -51122.0
+offset_right = 135908.0
+offset_bottom = 82610.0
+color = Color(0, 0, 0, 1)
 
 [connection signal="timeout" from="dash timer" to="." method="_on_dash_timer_timeout"]

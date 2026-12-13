@@ -1,5 +1,6 @@
 extends CharacterBody2D
 ##this is the script of the player [br]
+##checkpoint_pos is now on the autoload
 ## @tutorial(how enums works):             https://victorkarp.com/how-to-use-enums-in-the-godot-engine/
 ## @tutorial(how document works):          https://docs.godotengine.org/en/latest/tutorials/scripting/gdscript/gdscript_documentation_comments.html#documenting-a-script
 var checkpoint_pos: Vector2
@@ -7,11 +8,10 @@ var last_dir:int ##the dir of the last frame
 var last_last_dir ##an dir that only change when the direction change and is the same between frames
 var accel:int ##the change to velocity in horizontal movement
 var aldready_in_air:bool ##if is in air =true else =false
-enum states {IDLE, JUMPING, WALKING, DASHING, FALLING}## the posible states are: IDLE, JUMPING, WALKING, DASHING, FALLING
-##the actual state of the character the state could be idle, jumping, walking, dashing, falling[br][br]
+enum states {IDLE, JUMPING, WALKING, DASHING, FALLING, DIE}## the posible states are: IDLE, JUMPING, WALKING, DASHING, FALLING,DIE
+##the actual state of the character the state could be idle, jumping, walking, dashing, falling, die[br][br]
 ## for ACCESING the actual state use: "states.keys()[state]"[br]for use it for an EVALUATION use: "state == states.{PUT_HERE_THE_STATE}"[br]for CHANGE it use: "state = states.{PUT_HERE_THE_STATE}"
 var state = states.IDLE 
-var dash_particles_counter = 0
 var dash_legth:int = 5 ## the speed of the dash
 var dash_dir:int ##the final position of the dash
 var can_move:bool = true## if it is false the character can't move
@@ -22,8 +22,9 @@ const accel_speed:int = 4##the speed of the accel
 @onready var sprite:AnimatedSprite2D = $AnimatedSprite2D##the sprite node
 
 func _ready() -> void:
+	
 	Engine.time_scale = 1
-	checkpoint_pos = global_position ##set checkpoint
+	Autoload.checkpoint_pos = global_position ##set checkpoint
 	#var coyota_timer := Timer.new()
 	#coyota_timer.name = "coyota time"
 	#coyota_timer.one_shot = true
@@ -96,7 +97,7 @@ func _physics_process(delta: float) -> void:
 	#dash_particles_counter -= 1
 	#if dash_particles_counter <= 1:
 		#$GPUParticles2D.emitting = false
-	if Input.is_action_just_pressed("dash") and $"dash coldown".is_stopped() and direction:
+	if Input.is_action_just_pressed("dash") and $"dash coldown".is_stopped() and direction and can_move:
 		dash(direction)
 	if state == states.DASHING:
 		#velocity.y = 0
@@ -130,7 +131,7 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 #endregion
 #region animations
-# Animation, only plays if the animation exists and isnt already playing
+	# Animation, only plays if the animation exists and isnt already playing
 	# so it doesnt restart from frame 0 every frame
 	$RayCast2D/PointLight2D.global_position = $RayCast2D.get_collision_point()
 	$RayCast2D/PointLight2D.visible = $RayCast2D.is_colliding()
@@ -138,25 +139,30 @@ func _physics_process(delta: float) -> void:
 	if state == states.DASHING:
 		sprite.play("dashing")
 	
-	elif state == states.WALKING and is_on_floor():
+	
+	if can_move:
 		
-		if accel >= 200:
-			sprite.play("running")
-		else:
-			sprite.play("walking")
-	elif not is_on_floor():
-		if velocity.y >= 0:
-			sprite.play("falling")
-			state = states.FALLING
-		else:
-			sprite.play("jumping")
-			state = states.JUMPING
+		
+	
+		if state == states.WALKING and is_on_floor():
 			
-	if is_on_floor() and not direction and state != states.DASHING:##fix a bug where when u press a nd d at the same time when dashing, it bugs.
-		if sprite.animation != "idle":
-			state = states.IDLE
-			sprite.play("idle")
-	update_animation_speed()
+			if accel >= 200:
+				sprite.play("running")
+			else:
+				sprite.play("walking")
+		elif not is_on_floor():
+			if velocity.y >= 0:
+				sprite.play("falling")
+				state = states.FALLING
+			else:
+				sprite.play("jumping")
+				state = states.JUMPING
+		if is_on_floor() and not direction and state != states.DASHING:##fix a bug where when u press a nd d at the same time when dashing, it bugs.
+			if sprite.animation != "idle":
+				state = states.IDLE
+				sprite.play("idle")
+		update_animation_speed()
+	
 #endregion
 
 
@@ -180,7 +186,7 @@ func dash(direction):##makes the first steps of the dash, note that don't move t
 	dash_dir =  direction * 300
 	state = states.DASHING
 	can_move = false
-	dash_particles_counter = 10
+
 	$GPUParticles2D.restart()
 	$GPUParticles2D.emitting = true
 	$GPUParticles2D2.restart()
@@ -191,5 +197,22 @@ func dash(direction):##makes the first steps of the dash, note that don't move t
 	
 
 func _on_dash_timer_timeout() -> void:
-	state = states.IDLE
+	if not state == states.DIE:
+		state = states.IDLE
+		can_move = true
+
+func death():
+	
+	state = states.DIE
+	can_move = false
+	sprite.play("death")
+	sprite.speed_scale = 1
+	$AnimationPlayer.stop()
+	$AnimationPlayer.play("death")
+	velocity = Vector2.ZERO
+
+
+func restart_from_checkpoint():
 	can_move = true
+	global_position = Autoload.checkpoint_pos
+	velocity = Vector2.ZERO
