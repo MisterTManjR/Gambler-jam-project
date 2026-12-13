@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dyhmmwsqovbs7"]
 
-[ext_resource type="Script" uid="uid://brbxp7kdg0edk" path="res://scenes/custom_gravity.gd" id="1_23vov"]
+[ext_resource type="Script" uid="uid://brbxp7kdg0edk" path="res://scripts/custom_gravity.gd" id="1_23vov"]
 [ext_resource type="Texture2D" uid="uid://0nj7lj6bjakg" path="res://art/cuBE.PNG" id="1_iscbc"]
 [ext_resource type="Texture2D" uid="uid://cgehiwgq5yk6w" path="res://art/point.png" id="3_p844i"]
 

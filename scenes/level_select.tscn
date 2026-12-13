@@ -5,12 +5,26 @@
 
 [sub_resource type="GDScript" id="GDScript_3shnc"]
 script/source = "extends Control
-
-
+var button_press_scene
+var button_scene = preload(\"res://scenes/level_button.tscn\")
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	var res = DirAccess.get_files_at(\"res://scenes\")
+	print(DirAccess.get_files_at(\"res://scenes\"))
+	print(\"oooooooo\")
+	var count = 0
+	for scene in res:
+		count += 1
+		print(scene)
+		#print(type_string(scene))
+		var button = button_scene.instantiate()
+		
+		%SplitContainer.add_child(button)
+		#print($MarginContainer/Panel/MarginContainer2/Panel/SplitContainer.get_child(count -1))
+		%SplitContainer.get_child(count).text = str(scene).replace(\".tscn\",\"\")
+		%SplitContainer.get_child(count).scene = str(\"res://scenes/\"+scene)
+	
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -18,12 +32,21 @@ func _process(delta: float) -> void:
 	pass
 
 
-func _on_level_button_button_up() -> void:
+func change(scene):
+	print(\"------\")
+	print(scene)
+	
+	#print(type_string(scene))
+	button_press_scene = str(scene)
 	$AnimationPlayer.play(\"change\")
 
 
 func _on_animation_player_animation_finished(anim_name: StringName) -> void:
-	get_tree().change_scene_to_file(\"res://scenes/lvl1.tscn\")
+	print(button_press_scene)
+	print(button_scene)
+	#print(type_string(button_scene))
+	#print(type_string(button_press_scene))
+	get_tree().change_scene_to_file(button_press_scene)
 
 
 func _on_button_button_up() -> void:
@@ -139,12 +162,26 @@ theme_override_constants/margin_top = 56
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_4t8cu")
 
-[node name="LevelButton" type="Button" parent="MarginContainer/Panel/MarginContainer2/Panel" unique_id=2002052126]
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/Panel/MarginContainer2/Panel" unique_id=1141962823]
 layout_mode = 1
-offset_left = 15.0
-offset_top = 9.0
-offset_right = 149.0
-offset_bottom = 133.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/scrollbar_h_separation = 4
+theme_override_constants/scrollbar_v_separation = 5
+horizontal_scroll_mode = 0
+
+[node name="SplitContainer" type="VBoxContainer" parent="MarginContainer/Panel/MarginContainer2/Panel/ScrollContainer" unique_id=542377358]
+unique_name_in_owner = true
+propagate_maximum_size = false
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="LevelButton" type="Button" parent="MarginContainer/Panel/MarginContainer2/Panel/ScrollContainer/SplitContainer" unique_id=2002052126]
+layout_mode = 2
 theme = ExtResource("1_3shnc")
 theme_override_font_sizes/font_size = 34
 text = "level 1
@@ -179,5 +216,5 @@ color = Color(0, 0, 0, 0)
 libraries/ = SubResource("AnimationLibrary_2epne")
 
 [connection signal="button_up" from="MarginContainer/Panel/Button" to="." method="_on_button_button_up"]
-[connection signal="button_up" from="MarginContainer/Panel/MarginContainer2/Panel/LevelButton" to="." method="_on_level_button_button_up"]
+[connection signal="button_up" from="MarginContainer/Panel/MarginContainer2/Panel/ScrollContainer/SplitContainer/LevelButton" to="." method="_on_level_button_button_up"]
 [connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

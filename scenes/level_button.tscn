@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://domgp1366rfij"]
+
+[ext_resource type="Theme" uid="uid://cunfy03x6vxk" path="res://art/theme.tres" id="1_o8246"]
+[ext_resource type="Script" uid="uid://curnfls8tbmme" path="res://level_button.gd" id="2_hrusj"]
+
+[node name="LevelButton" type="Button" unique_id=1587656588]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("1_o8246")
+theme_override_font_sizes/font_size = 34
+text = "levelffffffffffffffffff
+"
+script = ExtResource("2_hrusj")
+
+[connection signal="button_up" from="." to="." method="_on_button_up"]

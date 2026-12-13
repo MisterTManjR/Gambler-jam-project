@@ -93,7 +93,7 @@ func _physics_process(delta: float) -> void:
 		# the jump happened so forget the buffered press
 	
 			aldready_in_air = true
-	print(not $"coyota time".is_stopped())
+	
 #endregion
 #region direction
 	var direction := Input.get_axis("a", "d")##the direction of the input a and d
