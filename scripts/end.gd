@@ -1,6 +1,6 @@
 extends Area2D
-@export var next_level:PackedScene
-@export var has_next_level:bool = true
+@export var next_level:PackedScene##the next level that load when you click the "next" button on the end screen
+@export var has_next_level:bool = true##determines if there be an "next" button, [br] if set to true, there will "next"[br] if is set to false there wil no "next"  button 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	if has_next_level:

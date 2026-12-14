@@ -1,10 +1,10 @@
 extends Area2D
 
-@export var force = 500
-@export var accel = 300
-@export var desactivate = false
-@export var double_jump = true
-@onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
+@export var force = 500 ##the force of the jump
+@export var accel = 300##the accel seted to the player
+@export var desactivate = false## if set to true when it activates it will be an coldown to be reactivated
+@export var double_jump = true##if set to true it will recharge the air jump
+@onready var sprite: AnimatedSprite2D = $AnimatedSprite2D##the sprite
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	sprite.play("still")
