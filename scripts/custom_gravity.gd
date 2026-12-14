@@ -7,7 +7,8 @@ func _ready() -> void:
 	gravity_direction = gravity_dir
 	gravity = gravity_force
 	$GPUParticles2D.process_material.direction = Vector3(gravity_dir.x,gravity_dir.y,0)
-	$GPUParticles2D.process_material.initial_velocity_min = gravity_force / 100
+	$GPUParticles2D.process_material.initial_velocity_min = gravity_force / 200
+	$GPUParticles2D.amount *= (scale.x + scale.y) / 1.5
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

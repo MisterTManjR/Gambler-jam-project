@@ -35,18 +35,13 @@ func _ready() -> void:
 	for scene in custom:
 		count += 1
 		print(scene)
-		#print(type_string(scene))
 		var button = button_scene.instantiate()
 		
 		%SplitContainer.add_child(button)
-		#print($MarginContainer/Panel/MarginContainer2/Panel/SplitContainer.get_child(count -1))
-		%SplitContainer.get_child(count).text = str(scene).replace(".txt","")
-		#%SplitContainer.get_child(count).display= str(scene).replace(".txt","")
-		#print(str(scene).replace(".txt",""))
-		%SplitContainer.get_child(count).text = str(scene).replace(".pyrodamned","")
-		%SplitContainer.get_child(count).text = str(scene).replace(".pyrodamned","")
-		%SplitContainer.get_child(count).text = str(scene).replace(".tscn","")
-		%SplitContainer.get_child(count).display = str(scene).replace(".pyrodamned","").replace(".txt","")
+		%SplitContainer.get_child(count).text = str(scene).replace(".txt","").replace(".remap","")
+		%SplitContainer.get_child(count).text = str(scene).replace(".pyrodamned","").replace(".remap","")
+		%SplitContainer.get_child(count).text = str(scene).replace(".tscn","").replace(".remap","")
+		
 		if scene.contains(".pyrodamned") or scene.contains(".txt"):
 			%SplitContainer.get_child(count).scene =FileAccess.get_file_as_string("user://levels/"+str(scene))
 			#print(FileAccess.get_file_as_string("user://levels/"+str(scene)).contains("	"))
@@ -93,6 +88,7 @@ func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 			get_tree().change_scene_to_file(str(button_press_scene)+".remap")
 		else:
 			get_tree().change_scene_to_file(str(button_press_scene))
+			print(button_level)
 			#get_tree().change_scene_to_file(str(button_press_scene))#str(button_press_scene)
 		print(str(button_press_scene))
 		print((str(str(button_press_scene))))

@@ -18,7 +18,10 @@ resource_local_to_scene = true
 particle_flag_disable_z = true
 emission_shape = 3
 emission_box_extents = Vector3(10.5, 10.5, 0)
+direction = Vector3(0, -1, 0)
 spread = 0.0
+initial_velocity_min = 63.489998
+initial_velocity_max = 63.489998
 gravity = Vector3(0, 0, 0)
 color_ramp = SubResource("GradientTexture1D_q034m")
 
@@ -43,6 +46,7 @@ region_rect = Rect2(0, 0, 32, 32)
 [node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1297443644]
 modulate = Color(1, 1, 0.68235296, 1)
 texture = ExtResource("3_p844i")
+visibility_rect = Rect2(-50000, -50000, 100000, 100000)
 process_material = SubResource("ParticleProcessMaterial_23vov")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

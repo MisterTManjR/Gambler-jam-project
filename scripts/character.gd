@@ -4,6 +4,8 @@ extends CharacterBody2D
 ## @tutorial(how enums works):             https://victorkarp.com/how-to-use-enums-in-the-godot-engine/
 ## @tutorial(how document works):          https://docs.godotengine.org/en/latest/tutorials/scripting/gdscript/gdscript_documentation_comments.html#documenting-a-script
 var checkpoint_pos: Vector2
+var aldready_dash:bool = false
+var gravity_velocity = Vector2(0,-1)
 var last_dir:int ##the dir of the last frame
 var last_last_dir ##an dir that only change when the direction change and is the same between frames
 var accel:int ##the change to velocity in horizontal movement
@@ -62,7 +64,12 @@ func _physics_process(delta: float) -> void:
 		#if in_gravity_zone:
 			#velocity.y -= upward_force * delta
 		#else:
-		velocity += get_gravity() * delta
+		
+		gravity_velocity.x += get_gravity().x * delta
+		if not gravity_velocity.x < 1 or not gravity_velocity.x > -1:
+			gravity_velocity.x = move_toward(gravity_velocity.x,0.0,2)
+		velocity.y += get_gravity().y * delta
+		print(gravity_velocity)
 		##print(345555)
 		if not is_on_floor():
 			
@@ -70,6 +77,7 @@ func _physics_process(delta: float) -> void:
 					aldready_in_air = true
 			
 		else:
+			aldready_dash = false
 			$"coyota time".start()
 			aldready_jumped = false
 			aldready_in_air = false
@@ -134,8 +142,9 @@ func _physics_process(delta: float) -> void:
 	#dash_dir =  global_position.x * direction * 100
 	#print(dash_dir)
 	#print(can_move)
-	if state == states.DASHING and Input.is_action_just_pressed("jump"):##dash cancellation by jumping (QOL)
+	if state == states.DASHING and Input.is_action_just_pressed("jump") and not aldready_dash:##dash cancellation by jumping (QOL)
 		dash_cancel = true
+		aldready_dash =  true
 		$"dash timer".stop()
 		can_move = true
 		state = states.JUMPING
@@ -155,7 +164,7 @@ func _physics_process(delta: float) -> void:
 			if $"./last dir".is_stopped():
 				accel = 0
 			velocity.x = move_toward(velocity.x, 0, const_speed)
-	move_and_slide()
+	
 	var is_in_inf_zone = $"Area of detect infinite jump".has_overlapping_areas()
 	if is_in_inf_zone != was_in_inf_zone:
 		if is_in_inf_zone:
@@ -204,6 +213,8 @@ func _physics_process(delta: float) -> void:
 		update_animation_speed()
 	
 #endregion
+	velocity.x += gravity_velocity.x
+	move_and_slide()
 
 
 func _process(delta: float) -> void:

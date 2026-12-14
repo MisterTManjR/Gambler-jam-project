@@ -16,4 +16,9 @@ func _ready() -> void:
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pass
+	if Input.is_action_just_pressed("to_menu"):
+		get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
+	if Input.is_action_just_pressed("to_level_select"):
+		get_tree().change_scene_to_file("res://scenes/level_select.tscn")
+	
+		
